@@ -37,3 +37,10 @@ When working with external APIs (USDA, scrapers, etc.), always validate the firs
 - The scoring function prioritizes relevance over data type so a good Foundation match beats a bad SR Legacy match. Data type is only a tiebreaker among equally relevant results.
 - When adding new items: verify the USDA match is correct (check the fetch output log). Common pitfalls include partial name matches (e.g. "sweet potato" matching "sweet potato leaves", "pawpaw" matching "abiyuch").
 - After re-fetching, check the validation summary for items missing >50% of nutrients -- these likely matched the wrong FDC entry or only have a sparse Foundation entry available.
+
+## CI on GitHub or the Mac mini
+
+- The full CI system for this repository must run on GitHub and on Gavin's Mac mini. There must be no gaps: every workflow, job, check, and platform target must run on either host with the same result.
+- Do not add a CI job, step, check, secret, or dependency that only one host can run. When you change CI, prove it runs on both hosts, or report which host you could not test.
+- Switch a repository's CI host with `~/mini-ci/ci-host github --repo <owner>/<repo>` or `~/mini-ci/ci-host mini --repo <owner>/<repo>`.
+- If a GitHub billing problem or spending limit stops CI, switch this repository's CI to the Mac mini. If GitHub Actions cannot run at all, push to the git server hosted on the Mac mini and run the full CI there. Never skip or bypass CI because of a billing problem.
