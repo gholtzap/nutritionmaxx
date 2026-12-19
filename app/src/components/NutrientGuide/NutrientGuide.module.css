@@ -8,10 +8,11 @@
 }
 
 .title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 500;
   color: var(--text-primary);
   margin-bottom: 4px;
+  line-height: 1.3;
 }
 
 .subtitle {
@@ -21,12 +22,9 @@
 
 .groupTitle {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: 12px;
-  margin-top: 40px;
+  margin: 24px 0 8px;
 }
 
 .groupTitle:first-child {
@@ -46,7 +44,6 @@
   padding: 14px;
   background: var(--bg-secondary);
   border: 1px solid var(--border-primary);
-  border-left-width: 3px;
   border-radius: var(--radius-lg);
   cursor: pointer;
   text-align: left;
@@ -61,7 +58,7 @@
 
 .cardName {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -78,7 +75,7 @@
 }
 
 .cardStatLabel {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text-tertiary);
   width: 44px;
   flex-shrink: 0;
@@ -97,6 +94,10 @@
   min-width: 8px;
   border-radius: 2px;
   background: var(--bg-tertiary);
+}
+
+.statSegmentFilled {
+  background: var(--text-secondary);
 }
 
 .detail {
@@ -126,8 +127,8 @@
 }
 
 .detailName {
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 500;
   margin-bottom: 6px;
 }
 
@@ -144,10 +145,8 @@
 
 .sectionTitle {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin-bottom: 12px;
 }
 

@@ -57,7 +57,7 @@ export default function HistamineSummary({ planEntries, fruitMap }: HistamineSum
   return (
     <div className={styles.histamineSummary}>
       <div className={styles.histamineSummaryHeader}>
-        <span className={styles.histamineSummaryTitle}>Histamine Rating</span>
+        <span className={styles.histamineSummaryTitle}>Histamine rating</span>
         <span className={`${styles.histamineRatingBadge} ${ratingClass}`}>{ratingLabel}</span>
       </div>
       {flagged.length === 0 ? (

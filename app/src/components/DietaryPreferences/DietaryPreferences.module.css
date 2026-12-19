@@ -20,10 +20,11 @@
 }
 
 .title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 500;
   color: var(--text-primary);
   margin-bottom: 4px;
+  line-height: 1.3;
 }
 
 .subtitle {
@@ -42,11 +43,9 @@
 }
 
 .sectionTitle {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-bottom: 8px;
 }
 
@@ -81,7 +80,7 @@
 }
 
 .rowCount {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
@@ -188,7 +187,7 @@
 }
 
 .blockSuggestionCategory {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
 }
 
@@ -250,7 +249,7 @@
 }
 
 .sensitivityHint {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
   padding: 4px 12px;
   margin-top: -4px;

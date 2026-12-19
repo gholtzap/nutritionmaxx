@@ -16,18 +16,10 @@ function nutrientLabel(key: string): string {
 }
 
 function InteractionCard({ rule, topFoods, onClick }: { rule: InteractionRule; topFoods: string[]; onClick: () => void }) {
-  const isEnhancer = rule.type === 'enhancer';
-  const cardColor = isEnhancer ? styles.cardEnhancer : styles.cardWarning;
-  const typeStyle = isEnhancer
-    ? styles.cardTypeEnhancer
-    : rule.type === 'inhibitor'
-      ? styles.cardTypeInhibitor
-      : styles.cardTypeRequirement;
-
   return (
-    <button type="button" className={`${styles.card} ${cardColor}`} onClick={onClick}>
+    <button type="button" className={styles.card} onClick={onClick}>
       <div className={styles.cardHeader}>
-        <span className={`${styles.cardType} ${typeStyle}`}>{rule.type}</span>
+        <span className={styles.cardType}>{rule.type}</span>
       </div>
       <div className={styles.cardMessage}>{rule.message}</div>
       <div className={styles.cardNutrients}>
@@ -73,9 +65,9 @@ export default function Absorption() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h1 className={styles.title}>Absorption Interactions</h1>
+        <h1 className={styles.title}>Nutrient interactions</h1>
         <p className={styles.subtitle}>
-          How nutrients interact during absorption -- synergies to leverage and conflicts to watch
+          How nutrients interact during absorption: pairs that help each other and pairs that compete
         </p>
       </div>
 
@@ -94,7 +86,7 @@ export default function Absorption() {
       </section>
 
       <section>
-        <h2 className={styles.groupTitle}>Inhibitors &amp; Requirements</h2>
+        <h2 className={styles.groupTitle}>Inhibitors and requirements</h2>
         <div className={styles.cards}>
           {INHIBITORS.map((rule) => (
             <InteractionCard

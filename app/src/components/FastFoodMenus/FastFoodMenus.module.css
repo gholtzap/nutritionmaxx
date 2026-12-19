@@ -8,10 +8,11 @@
 }
 
 .title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 500;
   color: var(--text-primary);
   margin-bottom: 4px;
+  line-height: 1.3;
 }
 
 .subtitle {
@@ -27,39 +28,27 @@
 }
 
 .restaurantTab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  font-size: 13px;
+  padding: 4px 8px;
+  font-size: 12px;
   font-family: var(--font-ui);
   font-weight: 500;
   color: var(--text-secondary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-primary);
-  border-radius: 9999px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .restaurantTab:hover {
-  background: var(--bg-elevated);
+  background: var(--bg-tertiary);
   color: var(--text-primary);
 }
 
 .restaurantTabActive {
   composes: restaurantTab;
   color: var(--text-primary);
-  border-color: var(--accent);
-  background: rgba(99, 179, 237, 0.08);
+  background: var(--bg-elevated);
 }
 
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
 
 .categoryTabs {
   display: flex;
@@ -69,61 +58,51 @@
 }
 
 .categoryTab {
-  padding: 4px 10px;
-  font-size: 11px;
+  padding: 4px 8px;
+  font-size: 12px;
   font-family: var(--font-ui);
   font-weight: 500;
-  color: var(--text-tertiary);
-  background: none;
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: color 0.15s, background 0.15s;
 }
 
 .categoryTab:hover {
-  color: var(--text-secondary);
-  background: var(--bg-secondary);
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
 }
 
 .categoryTabActive {
   composes: categoryTab;
   color: var(--text-primary);
-  background: var(--bg-secondary);
-  border-color: var(--border-primary);
+  background: var(--bg-elevated);
 }
 
 .itemsList {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  border-top: 1px solid var(--border-primary);
 }
 
 .itemCard {
   width: 100%;
   text-align: left;
-  padding: 14px 16px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-primary);
-  border-radius: var(--radius-lg);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-primary);
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
   font-family: var(--font-ui);
 }
 
 .itemCard:hover {
-  background: var(--bg-elevated);
+  background: transparent;
 }
 
 .itemCardExpanded {
   composes: itemCard;
-  border-color: var(--border-accent);
   cursor: default;
 }
 
-.itemCardExpanded:hover {
-  background: var(--bg-secondary);
-}
 
 .itemHeader {
   display: flex;
@@ -135,7 +114,7 @@
 
 .itemName {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -154,7 +133,7 @@
 }
 
 .itemServing {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
 }
 
@@ -166,11 +145,9 @@
 }
 
 .sectionLabel {
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   margin-bottom: 8px;
 }
 
@@ -190,24 +167,21 @@
 }
 
 .nutrientLabel {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-secondary);
 }
 
 .nutrientValue {
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
   color: var(--text-data);
 }
 
 .estimatedTag {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
-  color: var(--accent);
-  background: rgba(99, 179, 237, 0.1);
-  padding: 1px 5px;
-  border-radius: 9999px;
+  color: var(--text-tertiary);
   margin-left: 6px;
 }
 
@@ -225,7 +199,7 @@
 .dvLabel {
   width: 80px;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-secondary);
   text-align: right;
 }
@@ -249,7 +223,7 @@
 }
 
 .dvFillOk {
-  background: #10b981;
+  background: var(--text-tertiary);
 }
 
 .dvFillWarn {
@@ -263,14 +237,14 @@
 .dvPct {
   width: 40px;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
   text-align: right;
 }
 
 .dvPctOk {
-  color: #10b981;
+  color: var(--text-secondary);
 }
 
 .dvPctWarn {
@@ -282,7 +256,7 @@
 }
 
 .note {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
   line-height: 1.5;
   padding: 8px 0 0;
@@ -320,7 +294,7 @@
   color: var(--text-secondary);
   background: var(--bg-secondary);
   border: 1px solid var(--border-primary);
-  border-radius: 9999px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
@@ -360,7 +334,7 @@
 
 .builderTotalTitle {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -368,7 +342,7 @@
   font-size: 14px;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-data);
 }
 
@@ -404,7 +378,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-ui);
   font-weight: 500;
   color: var(--accent);
@@ -419,7 +393,7 @@
 }
 
 .builderClear {
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-ui);
   font-weight: 500;
   color: var(--text-tertiary);
@@ -440,11 +414,9 @@
 }
 
 .builderCategoryLabel {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .ingredientRow {
@@ -484,7 +456,7 @@
 }
 
 .ingredientCal {
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
   color: var(--text-tertiary);
@@ -507,7 +479,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-ui);
   font-weight: 500;
   color: var(--text-tertiary);
@@ -524,7 +496,7 @@
 
 .shareBtnCopied {
   composes: shareBtn;
-  color: #10b981;
+  color: var(--text-primary);
 }
 
 @media (max-width: 767px) {
@@ -544,7 +516,7 @@
 
   .dvLabel {
     width: 60px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .builderTotalHeader {

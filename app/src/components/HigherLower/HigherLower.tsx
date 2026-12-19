@@ -217,7 +217,7 @@ export default function HigherLower() {
     return (
       <div className={styles.container}>
         <div className={styles.header}>
-          <h2 className={styles.title}>Higher or Lower</h2>
+          <h2 className={styles.title}>Higher or lower</h2>
           <p className={styles.subtitle}>Not enough foods have valid nutrition scores for a game round.</p>
         </div>
       </div>
@@ -228,7 +228,7 @@ export default function HigherLower() {
     <div className={styles.container}>
       <div className={styles.header}>
         <div>
-          <h2 className={styles.title}>Higher or Lower</h2>
+          <h2 className={styles.title}>Higher or lower</h2>
           <p className={styles.subtitle}>Guess whether the next food has a higher or lower dashboard nutrition score.</p>
         </div>
         <div className={styles.stats}>

@@ -8,10 +8,11 @@
 }
 
 .title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 24px;
+  font-weight: 500;
   color: var(--text-primary);
   margin-bottom: 4px;
+  line-height: 1.3;
 }
 
 .subtitle {
@@ -33,24 +34,21 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  border-top: 1px solid var(--border-primary);
 }
 
 .card {
   display: block;
   width: 100%;
   text-align: left;
-  padding: 16px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-primary);
-  border-radius: var(--radius-lg);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-primary);
   cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
   font-family: var(--font-ui);
 }
 
 .card:hover {
-  background: var(--bg-elevated);
+  background: transparent;
 }
 
 .cardContent {
@@ -61,7 +59,7 @@
 
 .cardTitle {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -79,19 +77,15 @@
 }
 
 .cardDate {
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
   color: var(--text-tertiary);
 }
 
 .cardTag {
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--accent);
-  background: rgba(99, 179, 237, 0.1);
-  padding: 2px 7px;
-  border-radius: 9999px;
+  font-size: 12px;
+  color: var(--text-tertiary);
 }
 
 .detail {
@@ -157,10 +151,9 @@
 }
 
 .articleTitle {
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 500;
   color: var(--text-primary);
-  letter-spacing: -0.02em;
 }
 
 .articleMeta {
@@ -190,8 +183,8 @@
 }
 
 .sectionHeading {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--text-primary);
   margin-top: 4px;
 }
@@ -221,18 +214,15 @@
 }
 
 .statValue {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 500;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
-  letter-spacing: -0.02em;
 }
 
 .statLabel {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   font-weight: 500;
 }
 
@@ -244,11 +234,9 @@
 }
 
 .barsTitle {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin-bottom: 12px;
 }
 
@@ -267,7 +255,7 @@
 .barLabel {
   width: 88px;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-secondary);
   text-align: right;
   font-family: var(--font-ui);
@@ -323,7 +311,7 @@
 .barPct {
   width: 36px;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
   text-align: right;
@@ -368,8 +356,8 @@
 .progressK {
   width: 20px;
   flex-shrink: 0;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
   color: var(--text-tertiary);
@@ -394,7 +382,7 @@
 .progressRmse {
   width: 32px;
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
   color: var(--text-data);
@@ -402,7 +390,7 @@
 }
 
 .progressLabel {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
   white-space: nowrap;
   overflow: hidden;
@@ -435,7 +423,7 @@
 
 .foodName {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   width: 140px;
   flex-shrink: 0;
@@ -450,7 +438,7 @@
 }
 
 .foodDetail {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
   flex-shrink: 0;
 }
@@ -488,7 +476,7 @@
 
 .calloutTitle {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   margin-bottom: 4px;
 }
@@ -520,7 +508,7 @@
 
   .barLabel {
     width: 70px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .progressTrack {

@@ -138,6 +138,9 @@ function FoodSelector() {
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && open && suggestions.length > 0) selectFood(suggestions[0]);
+          }}
         />
       </div>
       {open && query.trim().length > 0 && suggestions.length === 0 && <p className={styles.noMatches} role="status">No matching foods.</p>}
@@ -219,6 +222,8 @@ export default function CurrentDietAudit() {
         </div>
       </div>
 
+      <div className={styles.layout}>
+      <div className={styles.mainCol}>
       <div className={styles.controls}>
         <FoodSelector />
         <div className={styles.budgetRow}>
@@ -244,9 +249,10 @@ export default function CurrentDietAudit() {
           ))}
         </div>
       )}
+      </div>
 
       {entries.length > 0 && (
-        <>
+        <div className={styles.sideCol}>
           <section className={styles.resultOverview} aria-label="Review summary">
             <div>
               <span className={styles.overviewLabel}>Largest estimated gap</span>
@@ -372,8 +378,9 @@ export default function CurrentDietAudit() {
           </section>
 
           </details>
-        </>
+        </div>
       )}
+      </div>
 
       {savedAudits.length > 0 && (
         <section className={styles.savedPanel}>

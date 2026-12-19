@@ -5,11 +5,8 @@ import type { PlanNutrientRow } from '../../utils/plan-calculator';
 import styles from './MealPlanner.module.css';
 
 function barColor(pct: number): string {
-  if (pct >= 100) return 'hsl(142, 60%, 45%)';
-  if (pct >= 75) return 'hsl(120, 45%, 42%)';
-  if (pct >= 50) return 'hsl(50, 80%, 50%)';
-  if (pct >= 25) return 'hsl(30, 85%, 50%)';
-  return 'hsl(0, 70%, 65%)';
+  if (pct >= 100) return 'hsl(142, 45%, 50%)';
+  return 'var(--text-tertiary)';
 }
 
 interface NutrientBarProps {
@@ -64,7 +61,7 @@ export default function NutrientBar({ row, entryCount, locked }: NutrientBarProp
           style={{ width: `${clampedWidth}%`, background: color }}
         />
       </div>
-      <span className={styles.barPct} style={{ color }}>
+      <span className={styles.barPct}>
         {pct.toFixed(0)}%
       </span>
       <IconButton

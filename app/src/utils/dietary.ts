@@ -100,14 +100,14 @@ export const DIETARY_OPTIONS: DietaryOption[] = [
   { key: 'pescatarian', label: 'Pescatarian', group: 'diet', description: 'Excludes land meats' },
   { key: 'halal', label: 'Halal', group: 'diet', description: 'Excludes pork products' },
   { key: 'kosher', label: 'Kosher', group: 'diet', description: 'Excludes pork and shellfish' },
-  { key: 'nut_free', label: 'Tree Nut Free', group: 'allergy', description: 'Excludes tree nuts and coconut' },
-  { key: 'peanut_free', label: 'Peanut Free', group: 'allergy', description: 'Excludes peanuts and peanut oil' },
-  { key: 'shellfish_free', label: 'Shellfish Free', group: 'allergy', description: 'Excludes crustaceans and mollusks' },
-  { key: 'soy_free', label: 'Soy Free', group: 'allergy', description: 'Excludes soy products' },
-  { key: 'gluten_free', label: 'Gluten Free', group: 'allergy', description: 'Excludes wheat, barley, rye, oats' },
-  { key: 'fish_free', label: 'Fish Free', group: 'allergy', description: 'Excludes fish' },
-  { key: 'dairy_free', label: 'Dairy Free', group: 'allergy', description: 'Excludes milk, cheese, yogurt, butter' },
-  { key: 'egg_free', label: 'Egg Free', group: 'allergy', description: 'Excludes all egg products' },
+  { key: 'nut_free', label: 'Tree nut free', group: 'allergy', description: 'Excludes tree nuts and coconut' },
+  { key: 'peanut_free', label: 'Peanut free', group: 'allergy', description: 'Excludes peanuts and peanut oil' },
+  { key: 'shellfish_free', label: 'Shellfish free', group: 'allergy', description: 'Excludes crustaceans and mollusks' },
+  { key: 'soy_free', label: 'Soy free', group: 'allergy', description: 'Excludes soy products' },
+  { key: 'gluten_free', label: 'Gluten free', group: 'allergy', description: 'Excludes wheat, barley, rye, oats' },
+  { key: 'fish_free', label: 'Fish free', group: 'allergy', description: 'Excludes fish' },
+  { key: 'dairy_free', label: 'Dairy free', group: 'allergy', description: 'Excludes milk, cheese, yogurt, butter' },
+  { key: 'egg_free', label: 'Egg free', group: 'allergy', description: 'Excludes all egg products' },
 ];
 
 export interface HistamineWarning {

@@ -21,14 +21,13 @@ export default function NutrientCard({ profile, onClick }: NutrientCardProps) {
       type="button"
       className={styles.card}
       onClick={onClick}
-      style={{ borderLeftColor: profile.color }}
     >
       <span className={styles.cardName}>{label}</span>
       <div className={styles.cardStats}>
         {topStats.map(([system, value]) => (
           <div key={system} className={styles.cardStatRow}>
             <span className={styles.cardStatLabel}>{system}</span>
-            <StatBar value={value} color={profile.color} />
+            <StatBar value={value} />
           </div>
         ))}
       </div>

@@ -10,7 +10,7 @@ export default function CategoryFilter() {
   const selectedType = useStore((s) => s.selectedType);
   const selectedCategories = useStore((s) => s.selectedCategories);
   const toggleCategory = useStore((s) => s.toggleCategory);
-  const [expandedType, setExpandedType] = useState<string | null>(null);
+  const [expandedType, setExpandedType] = useState<string | undefined>(undefined);
 
   const categories = useMemo(() => {
     if (selectedType === 'fruit') return FRUIT_CATEGORIES as readonly ItemCategory[];
@@ -30,7 +30,8 @@ export default function CategoryFilter() {
     return ALL_CATEGORIES;
   }, [selectedType]);
 
-  const expanded = expandedType === selectedType;
+  const typeKey = selectedType ?? 'all';
+  const expanded = expandedType === typeKey;
   const canCollapse = categories.length > COLLAPSED_LIMIT;
   const visible = canCollapse && !expanded
     ? categories.slice(0, COLLAPSED_LIMIT)
@@ -62,7 +63,7 @@ export default function CategoryFilter() {
         <button
           type="button"
           className={styles.categoryExpandToggle}
-          onClick={() => setExpandedType(expanded ? null : selectedType)}
+          onClick={() => setExpandedType(expanded ? undefined : typeKey)}
         >
           {expanded ? 'Show less' : `+${hiddenCount} more`}
         </button>

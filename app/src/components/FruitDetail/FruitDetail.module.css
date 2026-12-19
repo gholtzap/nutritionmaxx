@@ -39,7 +39,7 @@
 
 .fruitName {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
@@ -50,20 +50,20 @@
 }
 
 .basisLabel {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
   font-family: var(--font-data);
 }
 
 .scoreLabel {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent);
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
 }
 
 .personalizedScoreLabel {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--accent);
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
@@ -71,8 +71,8 @@
 }
 
 .histamineBadge {
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   padding: 2px 6px;
   border-radius: var(--radius-xs);
   white-space: nowrap;
@@ -129,11 +129,9 @@
 }
 
 .sectionTitle {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin-bottom: 12px;
 }
 
@@ -178,7 +176,7 @@
 }
 
 .nutrientUnit {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
 }
 
@@ -273,10 +271,8 @@
 }
 
 .formulaLabel {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   white-space: nowrap;
   position: relative;
   cursor: help;
@@ -295,11 +291,10 @@
   background: var(--bg-elevated);
   border: 1px solid var(--border-primary);
   border-radius: var(--radius-sm);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
   color: var(--text-secondary);
   text-transform: none;
-  letter-spacing: normal;
   white-space: normal;
   z-index: 10;
   pointer-events: none;
@@ -318,12 +313,12 @@
 
 .breakdownOp {
   color: var(--text-tertiary);
-  font-size: 11px;
+  font-size: 12px;
   margin-top: -12px;
 }
 
 .breakdownTotal {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--accent);
 }
 
@@ -339,11 +334,9 @@
   gap: 6px;
   padding: 4px 0;
   border-bottom: 1px solid var(--border-primary);
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin-bottom: 2px;
 }
 
@@ -420,18 +413,18 @@
   text-align: right;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-data);
   flex-shrink: 0;
 }
 
 .breakdownWeight {
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-tertiary);
   background: var(--bg-tertiary);
   padding: 1px 5px;
-  border-radius: 9999px;
+  border-radius: var(--radius-md);
   white-space: nowrap;
   width: 32px;
   text-align: center;
@@ -443,7 +436,7 @@
   text-align: right;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
   flex-shrink: 0;
 }
@@ -457,12 +450,12 @@
 }
 
 .sourceBadge {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 10%, transparent);
   padding: 1px 6px;
-  border-radius: 9999px;
+  border-radius: var(--radius-md);
   white-space: nowrap;
 }
 
@@ -471,7 +464,7 @@
   align-items: center;
   gap: 4px;
   padding: 6px 0;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
   cursor: pointer;
   transition: color 0.15s;

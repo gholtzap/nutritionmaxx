@@ -80,7 +80,7 @@ export default function DietaryPreferences() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h2 className={styles.title}>Dietary Preferences</h2>
+        <h2 className={styles.title}>Dietary preferences</h2>
         <p className={styles.subtitle}>
           {hasAny ? (
             <><span className={styles.subtitleCount}>{totalHidden}</span> items hidden</>
@@ -136,7 +136,7 @@ export default function DietaryPreferences() {
         <h3 className={styles.sectionTitle}>Intolerances</h3>
         <div className={styles.row}>
           <div className={styles.rowInfo}>
-            <div className={styles.rowLabel}>Histamine Sensitivity</div>
+            <div className={styles.rowLabel}>Histamine sensitivity</div>
             <div className={styles.rowDescription}>Show warning badges on foods that may trigger histamine intolerance</div>
           </div>
           <select
@@ -160,7 +160,7 @@ export default function DietaryPreferences() {
       </div>
 
       <div className={styles.section}>
-        <h3 className={styles.sectionTitle}>Blocked Foods</h3>
+        <h3 className={styles.sectionTitle}>Blocked foods</h3>
         <div className={styles.blockSearchContainer} ref={containerRef}>
           <div className={styles.blockSearch}>
             <MagnifyingGlass size={14} className={styles.blockSearchIcon} />

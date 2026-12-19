@@ -31,7 +31,7 @@ export default function Comparison() {
     <div className={styles.container}>
       <div className={styles.header}>
         <div>
-          <h2 className={styles.title}>Compare</h2>
+          <h2 className={styles.title}>Compare foods</h2>
           <p className={styles.subtitle}>Select up to 6 items to compare their nutritional values</p>
         </div>
         {comparisonFruits.length >= 2 && (

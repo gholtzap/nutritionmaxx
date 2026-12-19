@@ -11,7 +11,7 @@ import {
 import type { NutrientKey } from '../../types';
 import type { CategoryAverage } from '../../utils/aggregations';
 import { useStore } from '../../store';
-import { NUTRIENT_META, NUTRIENT_MAP, CATEGORY_COLORS, hasDailyValue } from '../../utils/nutrition-meta';
+import { NUTRIENT_META, NUTRIENT_MAP, hasDailyValue } from '../../utils/nutrition-meta';
 import { formatNutrientDisplay, toDailyValuePercent } from '../../utils/format';
 import { useEffectiveDailyValues } from '../../utils/use-effective-daily-values';
 import styles from './CategoryOverview.module.css';
@@ -40,7 +40,6 @@ export default function CategoryChart({ data }: CategoryChartProps) {
         value: useDV && dvPct !== null ? dvPct : (rawValue ?? 0),
         rawValue,
         isNull: rawValue === null,
-        color: CATEGORY_COLORS[d.category],
       };
     })
     .sort((a, b) => b.value - a.value);
@@ -58,7 +57,7 @@ export default function CategoryChart({ data }: CategoryChartProps) {
   return (
     <div className={styles.chartSection}>
       <div className={styles.chartHeader}>
-        <h3 className={styles.chartTitle}>Average by Category</h3>
+        <h3 className={styles.chartTitle}>Average by category</h3>
         <select
           className={styles.chartSelect}
           value={selectedKey}
@@ -114,7 +113,7 @@ export default function CategoryChart({ data }: CategoryChartProps) {
               {visibleData.map((entry) => (
                 <Cell
                   key={entry.category}
-                  fill={entry.color}
+                  fill="#63b3ed"
                   fillOpacity={entry.isNull ? 0.2 : 0.7}
                 />
               ))}

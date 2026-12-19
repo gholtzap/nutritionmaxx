@@ -22,7 +22,7 @@ export default function NutrientGuide() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h1 className={styles.title}>Nutrient Guide</h1>
+        <h1 className={styles.title}>Nutrient guide</h1>
         <p className={styles.subtitle}>Select a nutrient to explore its body system impact and top food sources</p>
       </div>
 

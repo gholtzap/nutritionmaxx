@@ -82,7 +82,7 @@ export default function CategoryOverview() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h2 className={styles.title}>Category Overview</h2>
+        <h2 className={styles.title}>Food categories</h2>
         <p className={styles.subtitle}>Average nutritional values {basisLabel} by {subtitleType} category</p>
       </div>
       <TypeFilter />

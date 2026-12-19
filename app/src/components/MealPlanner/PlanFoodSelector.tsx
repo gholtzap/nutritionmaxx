@@ -57,6 +57,9 @@ export default function PlanFoodSelector() {
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && open && suggestions.length > 0) handleSelect(suggestions[0]);
+          }}
         />
       </div>
       {open && query.trim().length > 0 && suggestions.length === 0 && <p className={styles.noMatches} role="status">No matching foods.</p>}

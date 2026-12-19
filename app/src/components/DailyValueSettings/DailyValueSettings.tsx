@@ -169,7 +169,7 @@ function ScoreNutrientSection() {
 
   return (
     <div className={styles.section}>
-      <h3 className={styles.sectionTitle}>Nutrient Density Score</h3>
+      <h3 className={styles.sectionTitle}>Nutrient density score</h3>
       <p className={styles.scoreDescription}>
         Select which nutrients contribute to the density score. Each nutrient's %DV is capped at 100%
         to prevent single-nutrient dominance. Sodium acts as a multiplicative penalty that scales the
@@ -221,18 +221,18 @@ function ScoreNutrientSection() {
 }
 
 const HEALTH_GOAL_OPTIONS: Array<{ key: HealthGoal; label: string }> = [
-  { key: 'heart', label: 'Heart Health' },
-  { key: 'bone', label: 'Bone Health' },
+  { key: 'heart', label: 'Heart health' },
+  { key: 'bone', label: 'Bone health' },
   { key: 'energy', label: 'Energy' },
-  { key: 'immune', label: 'Immune Support' },
-  { key: 'digestive', label: 'Digestive Health' },
+  { key: 'immune', label: 'Immune support' },
+  { key: 'digestive', label: 'Digestive health' },
 ];
 
 const ACTIVITY_OPTIONS: Array<{ key: ActivityLevel; label: string }> = [
   { key: 'sedentary', label: 'Sedentary' },
   { key: 'light', label: 'Light' },
   { key: 'active', label: 'Active' },
-  { key: 'very_active', label: 'Very Active' },
+  { key: 'very_active', label: 'Very active' },
 ];
 
 const PATTERN_OPTIONS: Array<{ key: DietaryPattern; label: string }> = [
@@ -289,14 +289,14 @@ function PersonalizationSection() {
 
   return (
     <div className={styles.section}>
-      <h3 className={styles.sectionTitle}>Personalized Score</h3>
+      <h3 className={styles.sectionTitle}>Personalized score</h3>
       <p className={styles.personalizationDescription}>
         Adjust nutrient weights based on your health goals, activity level, and dietary pattern.
         When active, a "My Score" column appears alongside the generic score.
       </p>
 
       <div className={styles.fieldGroup}>
-        <span className={styles.fieldGroupLabel}>Health Goals</span>
+        <span className={styles.fieldGroupLabel}>Health goals</span>
         <div className={styles.healthGoalGrid}>
           {HEALTH_GOAL_OPTIONS.map((opt) => (
             <label key={opt.key} className={styles.healthGoalItem}>
@@ -312,7 +312,7 @@ function PersonalizationSection() {
       </div>
 
       <div className={styles.fieldGroup}>
-        <span className={styles.fieldGroupLabel}>Activity Level</span>
+        <span className={styles.fieldGroupLabel}>Activity level</span>
         <div className={styles.segmentedGroup}>
           {ACTIVITY_OPTIONS.map((opt) => (
             <button
@@ -328,7 +328,7 @@ function PersonalizationSection() {
       </div>
 
       <div className={styles.fieldGroup}>
-        <span className={styles.fieldGroupLabel}>Dietary Pattern</span>
+        <span className={styles.fieldGroupLabel}>Dietary pattern</span>
         <div className={styles.segmentedGroup}>
           {PATTERN_OPTIONS.map((opt) => (
             <button
@@ -345,7 +345,7 @@ function PersonalizationSection() {
 
       {isFemale && (
         <div className={styles.fieldGroup}>
-          <span className={styles.fieldGroupLabel}>Life Stage</span>
+          <span className={styles.fieldGroupLabel}>Life stage</span>
           <div className={styles.segmentedGroup}>
             {LIFE_STAGE_OPTIONS.map((opt) => (
               <button
@@ -363,7 +363,7 @@ function PersonalizationSection() {
 
       {topWeights.length > 0 && (
         <div className={styles.weightSummary}>
-          <div className={styles.weightSummaryTitle}>Top Boosted Nutrients</div>
+          <div className={styles.weightSummaryTitle}>Top boosted nutrients</div>
           {topWeights.map(({ key, weight }) => {
             const meta = NUTRIENT_MAP.get(key);
             return (
@@ -446,7 +446,7 @@ export default function DailyValueSettings() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h2 className={styles.title}>Daily Value Settings</h2>
+        <h2 className={styles.title}>Settings</h2>
         <p className={styles.subtitle}>
           {hasProfile
             ? 'Daily values adjusted for your profile'
@@ -455,7 +455,7 @@ export default function DailyValueSettings() {
       </div>
 
       <div className={styles.section}>
-        <h3 className={styles.sectionTitle}>Body Profile</h3>
+        <h3 className={styles.sectionTitle}>Body profile</h3>
         <div className={styles.profileGrid}>
           <div className={styles.field}>
             <span className={styles.fieldLabel}>Sex</span>

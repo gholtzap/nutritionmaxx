@@ -48,7 +48,7 @@ export default function InteractionDetail({ rule, onBack }: InteractionDetailPro
     <div className={styles.detail}>
       <button type="button" className={styles.backButton} onClick={onBack}>
         <ArrowLeft size={16} weight="bold" />
-        <span>All Interactions</span>
+        <span>All interactions</span>
       </button>
 
       <div className={styles.detailHeader}>
@@ -74,7 +74,7 @@ export default function InteractionDetail({ rule, onBack }: InteractionDetailPro
       </section>
 
       <section className={styles.detailSection}>
-        <h3 className={styles.sectionTitle}>Practical Tip</h3>
+        <h3 className={styles.sectionTitle}>Practical tip</h3>
         <p className={styles.detailDescription}>{rule.tip}</p>
       </section>
 

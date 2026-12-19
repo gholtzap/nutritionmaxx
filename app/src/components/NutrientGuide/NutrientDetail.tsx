@@ -47,11 +47,11 @@ export default function NutrientDetail({ profile, onBack }: NutrientDetailProps)
     <div className={styles.detail}>
       <button type="button" className={styles.backButton} onClick={onBack}>
         <ArrowLeft size={16} weight="bold" />
-        <span>All Nutrients</span>
+        <span>All nutrients</span>
       </button>
 
       <div className={styles.detailHeader}>
-        <h2 className={styles.detailName} style={{ color: profile.color }}>{label}</h2>
+        <h2 className={styles.detailName}>{label}</h2>
         {dailyValueText && (
           <span className={styles.detailDv}>Daily Value: {dailyValueText}</span>
         )}
@@ -63,12 +63,12 @@ export default function NutrientDetail({ profile, onBack }: NutrientDetailProps)
       </section>
 
       <section className={styles.detailSection}>
-        <h3 className={styles.sectionTitle}>Body Systems</h3>
+        <h3 className={styles.sectionTitle}>Body systems</h3>
         <div className={styles.detailStats}>
           {sortedStats.map(([system, value]) => (
             <div key={system} className={styles.detailStatRow}>
               <span className={styles.detailStatLabel}>{system}</span>
-              <StatBar value={value} color={profile.color} />
+              <StatBar value={value} />
               <span className={styles.detailStatValue}>{value} / 5</span>
             </div>
           ))}

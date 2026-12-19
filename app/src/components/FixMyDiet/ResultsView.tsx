@@ -33,7 +33,7 @@ export default function ResultsView({ answers, foods, onAddToPlan, onStartOver }
     <div className={styles.results}>
       <div className={styles.resultsHeader}>
         <div>
-          <h2 className={styles.resultsTitle}>Your Recommendations</h2>
+          <h2 className={styles.resultsTitle}>Your recommendations</h2>
           <p className={styles.resultsSubtitle}>
             Based on your profile: {answers.sex}, {answers.ageRange}, {answers.dietPattern}
             {answers.pregnancyStatus && ` / ${answers.pregnancyStatus}`}
@@ -45,12 +45,12 @@ export default function ResultsView({ answers, foods, onAddToPlan, onStartOver }
         </div>
         <button type="button" className={styles.startOver} onClick={onStartOver}>
           <ArrowCounterClockwise size={14} weight="bold" />
-          <span>Start Over</span>
+          <span>Start over</span>
         </button>
       </div>
 
       <div className={styles.deficiencySection}>
-        <h3 className={styles.sectionLabel}>Key Nutrients to Focus On</h3>
+        <h3 className={styles.sectionLabel}>Key nutrients to focus on</h3>
         <div className={styles.deficiencyPills}>
           {topDeficiencies.map((d) => (
             <span key={d.key} className={styles.deficiencyPill}>
@@ -68,7 +68,7 @@ export default function ResultsView({ answers, foods, onAddToPlan, onStartOver }
 
       {recommendations.length > 0 ? (
         <div className={styles.foodCards}>
-          <h3 className={styles.sectionLabel}>Recommended Foods</h3>
+          <h3 className={styles.sectionLabel}>Recommended foods</h3>
           {recommendations.map((r) => (
             <FoodCard key={r.food.name} item={r} onAddToPlan={onAddToPlan} />
           ))}

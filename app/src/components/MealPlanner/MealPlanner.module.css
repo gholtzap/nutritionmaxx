@@ -1,6 +1,40 @@
 .container {
   padding: 20px 24px;
+  max-width: 1320px;
+  container-type: inline-size;
+}
+
+.layout {
   max-width: 900px;
+}
+
+@container (min-width: 1100px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 32px;
+    align-items: start;
+    max-width: none;
+  }
+
+  .sideCol {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+
+  .sideCol .barLabel {
+    width: 128px;
+  }
+
+  .sideCol .coverageDetails {
+    border-top: 0;
+  }
+
+  .sideCol .coverageDetails summary {
+    padding-top: 0;
+  }
 }
 
 .header {
@@ -12,10 +46,11 @@
 }
 
 .title {
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 500;
   color: var(--text-primary);
   margin-bottom: 4px;
+  line-height: 1.3;
 }
 
 .headerActions {
@@ -52,8 +87,7 @@
 }
 
 .actionButtonCopied {
-  color: hsl(142, 60%, 45%);
-  border-color: hsl(142, 60%, 45%);
+  color: var(--text-primary);
 }
 
 .addOneButton {
@@ -63,16 +97,17 @@
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--accent);
-  border: 1px solid var(--accent);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-primary);
   border-radius: var(--radius-sm);
-  background: transparent;
-  transition: background 0.15s;
+  background: var(--bg-secondary);
+  transition: background 0.15s, color 0.15s;
   white-space: nowrap;
 }
 
 .addOneButton:hover:not(:disabled) {
-  background: rgba(99, 179, 237, 0.1);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
 }
 
 .addOneButton:disabled {
@@ -87,16 +122,16 @@
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--accent);
-  border: 1px solid var(--accent);
+  color: var(--bg-primary);
+  border: 1px solid var(--text-primary);
   border-radius: var(--radius-sm);
-  background: transparent;
-  transition: background 0.15s;
+  background: var(--text-primary);
+  transition: background 0.15s, color 0.15s;
   white-space: nowrap;
 }
 
 .autoFillButton:hover:not(:disabled) {
-  background: rgba(99, 179, 237, 0.1);
+  background: #fff;
 }
 
 .autoFillButton:disabled {
@@ -155,7 +190,7 @@
 
 .budgetValue {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-secondary);
   min-width: 40px;
   font-family: var(--font-data);
@@ -232,8 +267,7 @@
 .entries {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 24px;
+  margin: 8px 0 24px;
 }
 
 .entryWrap {
@@ -247,15 +281,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-primary);
 }
 
 .entryRowLocked {
-  border-color: var(--accent);
-  background: rgba(99, 179, 237, 0.04);
+  background: transparent;
 }
 
 .entryInfo {
@@ -428,7 +459,7 @@
   gap: 12px;
   margin-bottom: 6px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-tertiary);
 }
 
@@ -492,7 +523,7 @@
   min-width: 38px;
   font-size: 12px;
   font-family: var(--font-data);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--accent);
   text-align: right;
 }
@@ -520,27 +551,8 @@
   background: var(--bg-tertiary);
 }
 
-.planSummary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-  padding: 16px;
-  border: 1px solid var(--border-primary);
-  border-radius: 8px;
-  background: var(--bg-secondary);
-}
 
-.planSummary strong {
-  font-size: 14px;
-  font-weight: 500;
-}
 
-.planSummary span {
-  color: var(--text-secondary);
-  font-size: 12px;
-}
 
 .coverageDetails {
   border-top: 1px solid var(--border-primary);
@@ -558,12 +570,6 @@
   padding-top: 20px;
 }
 
-.coverageSummary {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  margin-bottom: 16px;
-}
 
 .coverageGroup {
   margin-bottom: 16px;
@@ -571,10 +577,8 @@
 
 .coverageGroupLabel {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-bottom: 8px;
 }
 
@@ -663,7 +667,7 @@
   font-size: 12px;
   font-family: var(--font-data);
   font-feature-settings: 'tnum';
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .nutrientLockBtn {
@@ -714,7 +718,7 @@
 .histamineHigh {
   display: inline-block;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 1px 5px;
   border-radius: var(--radius-xs);
   color: #dc2626;
@@ -724,7 +728,7 @@
 .histamineModerate {
   display: inline-block;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 1px 5px;
   border-radius: var(--radius-xs);
   color: #d97706;
@@ -752,7 +756,7 @@
 
 .histamineRatingBadge {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 2px 8px;
   border-radius: var(--radius-sm);
 }
@@ -986,9 +990,8 @@
   }
 }
 
-.container h1 { font-size: 24px; }
-.container h2 { font-size: 20px; }
-.container h3 { font-size: 18px; }
+.container h2 { font-size: 16px; }
+.container h3 { font-size: 14px; }
 .container button { font-size: 14px; }
 
 .container button span { font-size: inherit; }
@@ -1002,3 +1005,9 @@
 }
 
 .noMatches { margin-top: 8px; color: var(--text-secondary); font-size: 14px; }
+
+.coverageDetails summary span {
+  margin-left: 8px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}

@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { ArrowRight } from '@phosphor-icons/react';
 import { useStore } from '../../store';
 import { useDietaryFruits } from '../../utils/use-dietary-fruits';
 import type { NutrientFruit, NutrientKey } from '../../types';
@@ -17,7 +16,6 @@ import TableRow from './TableRow';
 import styles from './DataTable.module.css';
 
 export default function DataTable() {
-  const allFruits = useStore((s) => s.fruits);
   const setActiveView = useStore((s) => s.setActiveView);
   const fruits = useDietaryFruits();
   const searchQuery = useStore((s) => s.searchQuery);
@@ -158,24 +156,15 @@ export default function DataTable() {
     <div className={styles.container}>
       <div className={styles.headline}>
         <div className={styles.headlineText}>
-          <h1 className={styles.headlineTitle}>
-            Eat smarter, not harder.
-          </h1>
-          <p className={styles.headlineSubtitle}>
-            Find the exact foods that fill your nutrition gaps — backed by real data across {allFruits.length}+ foods.
-          </p>
-          <div className={styles.trustBadge}>USDA FoodData Central &middot; INSA TCA v7.0</div>
+          <h1 className={styles.headlineTitle}>Explore foods</h1>
+          <p className={styles.headlineSubtitle}>Data from USDA FoodData Central and INSA TCA v7.0.</p>
         </div>
         <button
           type="button"
           className={styles.headlineCta}
           onClick={() => setActiveView('fixdiet')}
         >
-          <span className={styles.ctaContent}>
-            <span className={styles.ctaLabel}>What should I eat more of?</span>
-            <span className={styles.ctaDescription}>Take a 2-min quiz — get personalized food recommendations</span>
-          </span>
-          <ArrowRight size={16} weight="bold" />
+          Get food suggestions
         </button>
       </div>
       <div className={styles.toolbar}>

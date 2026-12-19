@@ -54,6 +54,7 @@ export default function MealPlanner() {
   const [isGeneratingImage, setIsGeneratingImage] = useState(false);
   const [copiedLLM, setCopiedLLM] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const [coverageOpen, setCoverageOpen] = useState(() => typeof window !== 'undefined' && window.innerWidth >= 1340);
   const [shareModal, setShareModal] = useState<{ blob: Blob; url: string; exportText: string } | null>(null);
 
   const fruitMap = useMemo(
@@ -216,7 +217,7 @@ export default function MealPlanner() {
             onClick={handleAddOne}
             disabled={autoFillLimit.isLimited}
           >
-            <Plus size={14} weight="bold" />
+            <Plus size={14} />
             <span>Suggest one food</span>
           </button>
           <button
@@ -225,7 +226,7 @@ export default function MealPlanner() {
             onClick={handleAutoFill}
             disabled={autoFillLimit.isLimited}
           >
-            <Lightning size={14} weight="fill" />
+            <Lightning size={14} />
             <span>{planEntries.length > 0 ? 'Rebuild plan' : 'Build plan'}</span>
           </button>
           {autoFillLimit.isLimited && (
@@ -238,6 +239,8 @@ export default function MealPlanner() {
       </div>
 
       {copyError && <p role="alert">Copy failed. Use Share to copy the plan text manually.</p>}
+      <div className={styles.layout}>
+      <div className={styles.mainCol}>
       <div className={styles.budgetRow}>
         <span className={styles.budgetLabel}>Budget</span>
         <input
@@ -254,13 +257,6 @@ export default function MealPlanner() {
       </div>
 
       <PlanFoodSelector />
-
-      {planEntries.length > 0 && (
-        <section className={styles.planSummary} aria-label="Plan summary">
-          <strong>{metCount} of {trackedRows.length} tracked nutrient targets met</strong>
-          <span>{planEntries.length} {planEntries.length === 1 ? 'food' : 'foods'}</span>
-        </section>
-      )}
 
       {planEntries.length > 0 && (
         <div className={styles.entries}>
@@ -287,12 +283,21 @@ export default function MealPlanner() {
         <HistamineSummary planEntries={planEntries} fruitMap={fruitMap} />
       )}
 
+      </div>
+
       {planEntries.length > 0 && (
-        <details className={styles.coverageDetails}>
-          <summary>Nutrient targets</summary>
-          <NutrientCoverage rows={nutrientRows} entryCount={planEntries.length} lockedNutrients={lockedNutrients} />
-        </details>
+        <div className={styles.sideCol}>
+          <details
+            className={styles.coverageDetails}
+            open={coverageOpen}
+            onToggle={(e) => setCoverageOpen(e.currentTarget.open)}
+          >
+            <summary>Nutrient targets<span>{metCount} of {trackedRows.length} met</span></summary>
+            <NutrientCoverage rows={nutrientRows} entryCount={planEntries.length} lockedNutrients={lockedNutrients} />
+          </details>
+        </div>
       )}
+      </div>
 
       {shareModal && (
         <ShareModal

@@ -25,9 +25,10 @@ export default function CategoryCard({ data }: CategoryCardProps) {
   const dvMap = useEffectiveDailyValues();
 
   return (
-    <div className={styles.card} style={{ borderTopColor: color }}>
+    <div className={styles.card}>
       <div className={styles.cardHeader}>
-        <span className={styles.cardCategory} style={{ color }}>
+        <span className={styles.cardCategory}>
+          <span className={styles.cardDot} style={{ background: color }} />
           {data.category}
         </span>
         <span className={styles.cardCount}>{data.count} items</span>

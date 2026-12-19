@@ -26,7 +26,7 @@ export default function FoodCard({ item, onAddToPlan }: FoodCardProps) {
           onClick={() => onAddToPlan(food.name)}
         >
           <Plus size={14} weight="bold" />
-          <span>Add to Plan</span>
+          <span>Add to plan</span>
         </button>
       </div>
       <div className={styles.nutrientBars}>

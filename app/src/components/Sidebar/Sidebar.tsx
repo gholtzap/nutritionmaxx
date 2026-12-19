@@ -27,7 +27,7 @@ const MORE_NAV: NavigationItem[] = [
   { id: 'dietary', label: 'Dietary preferences', icon: <SlidersHorizontal size={18} weight="regular" /> },
   { id: 'research', label: 'Research', icon: <Article size={18} weight="regular" /> },
   { id: 'fastfood', label: 'Restaurant foods', icon: <Hamburger size={18} weight="regular" /> },
-  { id: 'higherlower', label: 'Higher or Lower', icon: <GameController size={18} weight="regular" /> },
+  { id: 'higherlower', label: 'Higher or lower', icon: <GameController size={18} weight="regular" /> },
   { id: 'settings', label: 'Settings', icon: <GearSix size={18} weight="regular" /> },
 ];
 

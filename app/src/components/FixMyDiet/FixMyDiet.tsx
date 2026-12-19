@@ -44,28 +44,28 @@ const DIET_OPTIONS = [
 
 const LIFESTYLE_OPTIONS = [
   { value: 'smoker', label: 'Smoker', description: 'Increases vitamin C, E, A needs' },
-  { value: 'alcohol', label: 'Regular Alcohol', description: 'Increases B1, folate, magnesium needs' },
-  { value: 'caffeine', label: 'Heavy Caffeine', description: 'Reduces iron, calcium absorption' },
+  { value: 'alcohol', label: 'Regular alcohol', description: 'Increases B1, folate, magnesium needs' },
+  { value: 'caffeine', label: 'Heavy caffeine', description: 'Reduces iron, calcium absorption' },
 ];
 
 const HEALTH_FOCUS_OPTIONS = [
-  { value: 'heart', label: 'Heart Health', description: 'Potassium, magnesium, fiber' },
-  { value: 'bone', label: 'Bone Strength', description: 'Calcium, vitamin K, magnesium' },
+  { value: 'heart', label: 'Heart health', description: 'Potassium, magnesium, fiber' },
+  { value: 'bone', label: 'Bone strength', description: 'Calcium, vitamin K, magnesium' },
   { value: 'energy', label: 'Energy & Fatigue', description: 'Iron, B12, B6, magnesium' },
-  { value: 'gut', label: 'Gut Health', description: 'Fiber, magnesium' },
-  { value: 'immune', label: 'Immune Support', description: 'Vitamin C, zinc, selenium' },
+  { value: 'gut', label: 'Gut health', description: 'Fiber, magnesium' },
+  { value: 'immune', label: 'Immune support', description: 'Vitamin C, zinc, selenium' },
 ];
 
 const SYMPTOM_OPTIONS = [
   { value: 'fatigue', label: 'Fatigue', description: 'Iron, B12, B6, magnesium' },
-  { value: 'cramps', label: 'Muscle Cramps', description: 'Magnesium, potassium, calcium' },
-  { value: 'bruising', label: 'Easy Bruising', description: 'Vitamin C, vitamin K' },
-  { value: 'colds', label: 'Frequent Colds', description: 'Vitamin C, zinc, vitamin A' },
+  { value: 'cramps', label: 'Muscle cramps', description: 'Magnesium, potassium, calcium' },
+  { value: 'bruising', label: 'Easy bruising', description: 'Vitamin C, vitamin K' },
+  { value: 'colds', label: 'Frequent colds', description: 'Vitamin C, zinc, vitamin A' },
 ];
 
 const FAMILY_HISTORY_OPTIONS = [
   { value: 'osteoporosis', label: 'Osteoporosis', description: 'Calcium, vitamin K, magnesium' },
-  { value: 'heart_disease', label: 'Heart Disease', description: 'Potassium, magnesium, fiber, folate' },
+  { value: 'heart_disease', label: 'Heart disease', description: 'Potassium, magnesium, fiber, folate' },
   { value: 'neurodegeneration', label: 'Neurodegeneration', description: 'Vitamin E, folate, B12, B6' },
   { value: 'diabetes', label: 'Diabetes', description: 'Fiber, magnesium, potassium, zinc' },
 ];
@@ -172,7 +172,7 @@ export default function FixMyDiet() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h1 className={styles.title}>Fix My Diet</h1>
+        <h1 className={styles.title}>Food suggestions</h1>
         <p className={styles.subtitle}>Answer a few questions to get personalized food recommendations</p>
       </div>
 
@@ -183,7 +183,7 @@ export default function FixMyDiet() {
 
       {currentStepId === 'sex' && (
         <WizardStep
-          title="Biological Sex"
+          title="Biological sex"
           subtitle="Used to estimate iron and other nutrient needs"
           options={SEX_OPTIONS}
           selected={sex ?? ''}
@@ -193,7 +193,7 @@ export default function FixMyDiet() {
 
       {currentStepId === 'age' && (
         <WizardStep
-          title="Age Range"
+          title="Age range"
           subtitle="Nutrient needs change with age"
           options={AGE_OPTIONS}
           selected={ageRange ?? ''}
@@ -216,7 +216,7 @@ export default function FixMyDiet() {
 
       {currentStepId === 'diet' && (
         <WizardStep
-          title="Dietary Pattern"
+          title="Dietary pattern"
           subtitle="Helps identify likely nutrient gaps"
           options={DIET_OPTIONS}
           selected={dietPattern ?? ''}
@@ -226,7 +226,7 @@ export default function FixMyDiet() {
 
       {currentStepId === 'lifestyle' && (
         <WizardStep
-          title="Lifestyle Factors"
+          title="Lifestyle factors"
           subtitle="These can affect nutrient absorption and needs"
           options={LIFESTYLE_OPTIONS}
           selected={lifestyleFactors}
@@ -238,7 +238,7 @@ export default function FixMyDiet() {
 
       {currentStepId === 'health' && (
         <WizardStep
-          title="Health Focus"
+          title="Health focus"
           subtitle="What are you optimizing for?"
           options={HEALTH_FOCUS_OPTIONS}
           selected={healthFocus}
@@ -251,7 +251,7 @@ export default function FixMyDiet() {
 
       {currentStepId === 'symptoms' && (
         <WizardStep
-          title="Common Symptoms"
+          title="Common symptoms"
           subtitle="Select any you experience regularly"
           options={SYMPTOM_OPTIONS}
           selected={symptoms}
@@ -264,7 +264,7 @@ export default function FixMyDiet() {
 
       {currentStepId === 'family' && (
         <WizardStep
-          title="Family History"
+          title="Family history"
           subtitle="Flag hereditary risk factors to adjust recommendations"
           options={FAMILY_HISTORY_OPTIONS}
           selected={familyHistory}

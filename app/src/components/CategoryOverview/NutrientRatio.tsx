@@ -241,7 +241,7 @@ export default function NutrientRatio({ standalone = false }: NutrientRatioProps
   const content = (
     <div className={styles.chartSection}>
       <div className={styles.chartHeader}>
-        <h3 className={styles.chartTitle}>Nutrient Ratio</h3>
+        <h3 className={styles.chartTitle}>Nutrient ratios</h3>
         <div className={styles.ratioSelects}>
           <select
             className={styles.chartSelect}
@@ -349,7 +349,7 @@ export default function NutrientRatio({ standalone = false }: NutrientRatioProps
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h2 className={styles.title}>Nutrient Ratio</h2>
+        <h2 className={styles.title}>Nutrient ratios</h2>
         <p className={styles.subtitle}>Rank foods by any nutrient-per-nutrient ratio and share the exact view</p>
       </div>
       {content}

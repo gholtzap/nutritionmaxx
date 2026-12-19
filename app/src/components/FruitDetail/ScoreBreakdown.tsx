@@ -93,7 +93,7 @@ export default function ScoreBreakdown({ fruit }: Props) {
 
   return (
     <div className={styles.breakdownSection}>
-      <h3 className={styles.sectionTitle}>My Score Breakdown</h3>
+      <h3 className={styles.sectionTitle}>My score breakdown</h3>
 
       <div className={styles.breakdownFormula}>
         <div className={styles.formulaTerm}>

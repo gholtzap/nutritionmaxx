@@ -22,7 +22,7 @@ export default function SimilarFoods({ fruit }: SimilarFoodsProps) {
 
   return (
     <div className={styles.similarSection}>
-      <h3 className={styles.sectionTitle}>Similar Foods</h3>
+      <h3 className={styles.sectionTitle}>Similar foods</h3>
       <div className={styles.similarList}>
         {similar.map((item) => (
           <button

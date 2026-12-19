@@ -136,7 +136,6 @@
 .navItemActive {
   background: var(--bg-elevated);
   color: var(--text-primary);
-  border-left-color: var(--text-primary);
 }
 
 .navIcon {

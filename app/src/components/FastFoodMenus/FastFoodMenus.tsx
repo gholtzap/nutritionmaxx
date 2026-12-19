@@ -114,7 +114,7 @@ function ItemDetail({ item }: { item: MenuItem }) {
   return (
     <div className={styles.itemBody}>
       <div>
-        <div className={styles.sectionLabel}>Official Nutrition Facts</div>
+        <div className={styles.sectionLabel}>Official nutrition facts</div>
         <div className={styles.nutrientGrid}>
           {PUBLISHED_KEYS.map((key) => (
             <div key={key} className={styles.nutrientCell}>
@@ -128,7 +128,7 @@ function ItemDetail({ item }: { item: MenuItem }) {
       {extendedKeys.length > 0 && (
         <div>
           <div className={styles.sectionLabel}>
-            Extended Nutrients
+            Extended nutrients
             <span className={styles.estimatedTag}>estimated</span>
           </div>
           <div className={styles.nutrientGrid}>
@@ -145,7 +145,7 @@ function ItemDetail({ item }: { item: MenuItem }) {
       )}
 
       <div className={styles.dvSection}>
-        <div className={styles.sectionLabel}>% Daily Value</div>
+        <div className={styles.sectionLabel}>% daily value</div>
         {DV_KEYS.map((key) => {
           const pct = dvPct(key, item.nutrients[key]);
           if (pct === null) return null;
@@ -261,7 +261,7 @@ function BuilderView({ restaurant, initialItems }: { restaurant: BuilderRestaura
   return (
     <div className={styles.builderContainer}>
       <div className={styles.builderPopular}>
-        <div className={styles.sectionLabel}>Popular Orders</div>
+        <div className={styles.sectionLabel}>Popular orders</div>
         <div className={styles.popularRow}>
           {restaurant.popular.map((combo) => (
             <button
@@ -284,7 +284,7 @@ function BuilderView({ restaurant, initialItems }: { restaurant: BuilderRestaura
         <div className={styles.builderTotal}>
           <div className={styles.builderTotalHeader}>
             <div className={styles.builderTotalLeft}>
-              <span className={styles.builderTotalTitle}>Your Order</span>
+              <span className={styles.builderTotalTitle}>Your order</span>
               <span className={styles.builderTotalCal}>{totalCal} kcal</span>
             </div>
             <div className={styles.builderTotalRight}>
@@ -445,7 +445,7 @@ export default function FastFoodMenus() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h1 className={styles.title}>Fast Food Menus -- Extended</h1>
+        <h1 className={styles.title}>Restaurant foods</h1>
         <p className={styles.subtitle}>
           Official nutrition facts extended with estimated vitamins and minerals
         </p>
@@ -464,7 +464,6 @@ export default function FastFoodMenus() {
               setInitialBuilderItems([]);
             }}
           >
-            <span className={styles.dot} style={{ background: r.logo_color }} />
             {r.name}
           </button>
         ))}
