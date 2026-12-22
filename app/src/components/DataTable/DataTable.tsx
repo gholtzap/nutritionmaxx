@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useStore } from '../../store';
+import { MAX_COMPARISON_FOODS, useStore } from '../../store';
 import { useDietaryFruits } from '../../utils/use-dietary-fruits';
 import type { NutrientFruit, NutrientKey } from '../../types';
 import { NUTRIENT_META } from '../../utils/nutrition-meta';
@@ -179,7 +179,7 @@ export default function DataTable() {
         </span>
         {comparisonFruits.length > 0 && (
           <span className={styles.compareCount}>
-            {comparisonFruits.length}/3 selected for comparison
+            {comparisonFruits.length}/{MAX_COMPARISON_FOODS} selected for comparison
           </span>
         )}
       </div>

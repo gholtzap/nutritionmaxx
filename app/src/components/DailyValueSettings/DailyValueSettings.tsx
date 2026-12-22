@@ -5,7 +5,7 @@ import { MACRO_KEYS, VITAMIN_KEYS, MINERAL_KEYS, NUTRIENT_MAP } from '../../util
 import { DEFAULT_DEFICIENCY_WEIGHTS, DEFAULT_SCORE_CONFIG } from '../../utils/score-defaults';
 import type { NutrientKey, HealthGoal, ActivityLevel, LifeStage, DietaryPattern } from '../../types';
 import type { UserProfile } from '../../utils/daily-values';
-import { computeProfileDailyValues } from '../../utils/daily-values';
+import { computeProfileDailyValues, validDailyValue } from '../../utils/daily-values';
 import { useEffectiveDailyValues } from '../../utils/use-effective-daily-values';
 import { computePersonalizedConfig, hasPersonalization, getTopWeights } from '../../utils/personalized-score';
 import styles from './DailyValueSettings.module.css';
@@ -61,6 +61,43 @@ function toPercent(absolute: number, base: number): number {
   return Math.round((absolute / base) * 100);
 }
 
+interface DailyValueInputProps {
+  label: string;
+  placeholder: string;
+  value: string | number;
+  step: string | number;
+  onCommit: (value: number | null) => void;
+}
+
+function DailyValueInput({ label, placeholder, value, step, onCommit }: DailyValueInputProps) {
+  const [draft, setDraft] = useState<string | null>(null);
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const text = event.target.value;
+    setDraft(text);
+    if (text === '') {
+      onCommit(null);
+      return;
+    }
+    const next = Number(text);
+    if (next > 0 && Number.isFinite(next)) onCommit(next);
+  };
+
+  return (
+    <input
+      type="number"
+      className={styles.dvInput}
+      aria-label={label}
+      placeholder={placeholder}
+      value={draft ?? value}
+      onChange={handleChange}
+      onBlur={() => setDraft(null)}
+      min={0}
+      step={step}
+    />
+  );
+}
+
 function DvGroup({ title, keys, profileValues, overrides, dvMap, onOverride, inputMode }: DvGroupProps) {
   const filtered = keys.filter((k) => {
     const meta = NUTRIENT_MAP.get(k);
@@ -97,22 +134,14 @@ function DvGroup({ title, keys, profileValues, overrides, dvMap, onOverride, inp
           step = 'any';
         }
 
-        const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-          if (e.target.value === '') {
+        const handleCommit = (val: number | null) => {
+          if (val === null) {
             onOverride(key, null);
             return;
           }
-          const val = parseFloat(e.target.value);
-          if (!isFinite(val)) {
-            onOverride(key, null);
-            return;
-          }
-          if (isPct) {
-            if (baseDV === null) return;
-            onOverride(key, Math.round(baseDV * (val / 100) * 1000) / 1000);
-          } else {
-            onOverride(key, val);
-          }
+          if (isPct && baseDV === null) return;
+          const next = isPct ? Math.round(baseDV! * (val / 100) * 1000) / 1000 : val;
+          if (validDailyValue(next)) onOverride(key, next);
         };
 
         return (
@@ -121,14 +150,12 @@ function DvGroup({ title, keys, profileValues, overrides, dvMap, onOverride, inp
             <span className={`${styles.dvEffective} ${isProfiled ? styles.dvProfiled : ''}`}>
               {effective != null ? `${effective} ${meta.unit}` : '--'}
             </span>
-            <input
-              type="number"
-              className={styles.dvInput}
+            <DailyValueInput
+              label={`${meta.label} daily value`}
               placeholder={placeholder}
               value={inputValue}
-              onChange={handleChange}
-              min={0}
               step={step}
+              onCommit={handleCommit}
             />
             <span className={styles.dvUnit}>{unit}</span>
             {hasOverride ? (

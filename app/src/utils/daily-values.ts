@@ -8,6 +8,13 @@ export interface UserProfile {
   age: number | null;
 }
 
+export const MIN_DAILY_VALUE = 0.001;
+export const MAX_DAILY_VALUE = 1000000;
+
+export function validDailyValue(value: unknown): value is number {
+  return typeof value === 'number' && value >= MIN_DAILY_VALUE && value <= MAX_DAILY_VALUE;
+}
+
 type AgeRange = '19-30' | '31-50' | '51+';
 
 function getAgeRange(age: number | null): AgeRange {

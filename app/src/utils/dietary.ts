@@ -33,31 +33,86 @@ export const DEFAULT_PREFERENCES: DietaryPreferences = {
   egg_free: false,
 };
 
-const MEAT_TYPES = new Set(['beef', 'pork', 'poultry', 'fish_seafood', 'lamb']);
+type Ingredient = 'gluten' | 'soy' | 'egg' | 'dairy' | 'fish' | 'honey' | 'tree_nut' | 'lard';
+
 const LAND_MEAT_TYPES = new Set(['beef', 'pork', 'poultry', 'lamb']);
-const BUTTER_NAMES = new Set(['Butter (Salted)', 'Butter (Unsalted)']);
-const COCONUT_NAMES = new Set(['Coconut', 'Coconut Oil', 'Coconut Cream', 'Walnut Oil']);
-const GLUTEN_NAMES = new Set(['Barley', 'Rye', 'Oats', 'Oat Bran', 'Spelt', 'Bulgur']);
+
+const FOOD_INGREDIENTS: Record<string, readonly Ingredient[]> = {
+  'Barley': ['gluten'],
+  'Barley Flour': ['gluten'],
+  'Rye': ['gluten'],
+  'Rye Flour': ['gluten'],
+  'Rye Flour (Type 70)': ['gluten'],
+  'Rye Flour (Type 85)': ['gluten'],
+  'Oats': ['gluten'],
+  'Oat Bran': ['gluten'],
+  'Oat Flour': ['gluten'],
+  'Oat Cereal': ['gluten'],
+  'Oat Milk': ['gluten'],
+  'Cooked Oatmeal': ['gluten'],
+  'Corn Flakes': ['gluten'],
+  'Granola': ['gluten', 'honey', 'tree_nut'],
+  'Chicken Nuggets': ['gluten'],
+  'Soy Sauce': ['soy', 'gluten'],
+  'Soybean Oil': ['soy'],
+  'Soybean Sprouts': ['soy'],
+  'Margarine': ['soy', 'dairy'],
+  'Shortening': ['soy'],
+  'Mayonnaise': ['egg', 'soy'],
+  'Ranch Dressing': ['egg', 'dairy', 'soy'],
+  'Caesar Dressing': ['egg', 'dairy', 'fish', 'soy'],
+  'Pancakes': ['egg', 'dairy'],
+  'Waffles': ['egg', 'dairy'],
+  'Mashed Potatoes': ['dairy'],
+  'Butter (Salted)': ['dairy'],
+  'Butter (Unsalted)': ['dairy'],
+  'Honey': ['honey'],
+  'Coconut': ['tree_nut'],
+  'Coconut Oil': ['tree_nut'],
+  'Coconut Cream': ['tree_nut'],
+  'Walnut Oil': ['tree_nut'],
+  'Lard': ['lard'],
+};
+
+function contains(item: NutrientFruit, ingredient: Ingredient): boolean {
+  return FOOD_INGREDIENTS[item.name]?.includes(ingredient) ?? false;
+}
+
+function containsMeat(item: NutrientFruit): boolean {
+  return LAND_MEAT_TYPES.has(item.type) || contains(item, 'lard');
+}
+
+function containsDairy(item: NutrientFruit): boolean {
+  return item.type === 'dairy' || contains(item, 'dairy');
+}
+
+function containsEgg(item: NutrientFruit): boolean {
+  return item.type === 'egg' || contains(item, 'egg');
+}
+
+function isVegetarianExcluded(item: NutrientFruit): boolean {
+  return containsMeat(item) || item.type === 'fish_seafood' || contains(item, 'fish');
+}
 
 export const EXCLUSION_RULES: Record<DietaryPreference, (item: NutrientFruit) => boolean> = {
-  vegetarian: (item) => MEAT_TYPES.has(item.type) || item.name === 'Lard',
-  vegan: (item) => MEAT_TYPES.has(item.type) || item.type === 'dairy' || item.type === 'egg' || item.name === 'Lard' || BUTTER_NAMES.has(item.name),
-  pescatarian: (item) => LAND_MEAT_TYPES.has(item.type) || item.name === 'Lard',
-  halal: (item) => item.type === 'pork' || item.name === 'Lard',
+  vegetarian: isVegetarianExcluded,
+  vegan: (item) =>
+    isVegetarianExcluded(item) || containsDairy(item) || containsEgg(item) || contains(item, 'honey'),
+  pescatarian: containsMeat,
+  halal: (item) => item.type === 'pork' || contains(item, 'lard'),
   kosher: (item) =>
     item.type === 'pork' ||
     item.category === 'Crustacean' ||
     item.category === 'Mollusk' ||
-    item.name === 'Lard',
-  nut_free: (item) =>
-    item.category === 'Tree Nut' || COCONUT_NAMES.has(item.name),
+    contains(item, 'lard'),
+  nut_free: (item) => item.category === 'Tree Nut' || contains(item, 'tree_nut'),
   peanut_free: (item) => item.category === 'Legume Nut' || item.name === 'Peanut Oil',
   shellfish_free: (item) => item.category === 'Crustacean' || item.category === 'Mollusk',
-  soy_free: (item) => item.category === 'Soy' || item.name === 'Soybean Oil',
-  gluten_free: (item) => item.category === 'Wheat' || GLUTEN_NAMES.has(item.name),
-  fish_free: (item) => item.category === 'Fish',
-  dairy_free: (item) => item.type === 'dairy' || BUTTER_NAMES.has(item.name),
-  egg_free: (item) => item.type === 'egg',
+  soy_free: (item) => item.category === 'Soy' || contains(item, 'soy'),
+  gluten_free: (item) => item.category === 'Wheat' || contains(item, 'gluten'),
+  fish_free: (item) => item.category === 'Fish' || contains(item, 'fish'),
+  dairy_free: containsDairy,
+  egg_free: containsEgg,
 };
 
 export function isItemExcluded(item: NutrientFruit, preferences: DietaryPreferences): boolean {
@@ -103,11 +158,11 @@ export const DIETARY_OPTIONS: DietaryOption[] = [
   { key: 'nut_free', label: 'Tree nut free', group: 'allergy', description: 'Excludes tree nuts and coconut' },
   { key: 'peanut_free', label: 'Peanut free', group: 'allergy', description: 'Excludes peanuts and peanut oil' },
   { key: 'shellfish_free', label: 'Shellfish free', group: 'allergy', description: 'Excludes crustaceans and mollusks' },
-  { key: 'soy_free', label: 'Soy free', group: 'allergy', description: 'Excludes soy products' },
-  { key: 'gluten_free', label: 'Gluten free', group: 'allergy', description: 'Excludes wheat, barley, rye, oats' },
-  { key: 'fish_free', label: 'Fish free', group: 'allergy', description: 'Excludes fish' },
-  { key: 'dairy_free', label: 'Dairy free', group: 'allergy', description: 'Excludes milk, cheese, yogurt, butter' },
-  { key: 'egg_free', label: 'Egg free', group: 'allergy', description: 'Excludes all egg products' },
+  { key: 'soy_free', label: 'Soy free', group: 'allergy', description: 'Excludes soy foods, soy sauce, and foods usually made with soybean oil' },
+  { key: 'gluten_free', label: 'Gluten free', group: 'allergy', description: 'Excludes wheat, barley, rye, oats, and foods usually made with them' },
+  { key: 'fish_free', label: 'Fish free', group: 'allergy', description: 'Excludes fish and foods usually made with it' },
+  { key: 'dairy_free', label: 'Dairy free', group: 'allergy', description: 'Excludes milk, cheese, yogurt, butter, and foods usually made with them' },
+  { key: 'egg_free', label: 'Egg free', group: 'allergy', description: 'Excludes eggs and foods usually made with them' },
 ];
 
 export interface HistamineWarning {
