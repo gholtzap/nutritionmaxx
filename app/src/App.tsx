@@ -189,15 +189,15 @@ function App() {
           setActiveView(requestedView);
         }
       } else {
+        if (requestedView) {
+          setActiveView(requestedView);
+        }
         const foodParam = params.get('food');
         if (foodParam) {
           const match = fruits.find(
             (f) => f.name.toLowerCase() === foodParam.toLowerCase()
           );
           if (match) setSelectedFruit(match);
-        }
-        if (requestedView) {
-          setActiveView(requestedView);
         }
       }
     }
@@ -206,7 +206,7 @@ function App() {
   }, [fruits, sync.ready, setSelectedFruit, setComparisonFruits, setActiveView, setPlanEntries, setSearchQuery, setSelectedType, setSelectedCategories, setSort]);
 
   useEffect(() => {
-    if (!urlInitialized.current) return;
+    if (!urlInitialized.current || useStore.getState().activeView !== activeView) return;
     const url = new URL(window.location.href);
     url.pathname = activeView === 'higherlower' ? '/play' : '/';
     if (activeView === 'home' || activeView === 'higherlower') {
@@ -259,6 +259,7 @@ function App() {
     if (activeView !== 'nutrientratio') {
       url.searchParams.delete('ratio_num');
       url.searchParams.delete('ratio_den');
+      url.searchParams.delete('ratio_group');
       url.searchParams.delete('ratio_types');
       url.searchParams.delete('ratio_cats');
     }

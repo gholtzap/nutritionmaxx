@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type { NutrientFruit } from '../../types';
 import { useStore } from '../../store';
 import { findSimilarFoods } from '../../utils/similarity';
+import { useDietaryFruits } from '../../utils/use-dietary-fruits';
 import Badge from '../shared/Badge';
 import styles from './FruitDetail.module.css';
 
@@ -10,7 +11,7 @@ interface SimilarFoodsProps {
 }
 
 export default function SimilarFoods({ fruit }: SimilarFoodsProps) {
-  const fruits = useStore((s) => s.fruits);
+  const fruits = useDietaryFruits();
   const setSelectedFruit = useStore((s) => s.setSelectedFruit);
 
   const similar = useMemo(
