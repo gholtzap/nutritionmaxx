@@ -42,9 +42,10 @@ export default function CategoryOverview() {
       computeCategoryAverages(
         filteredItems,
         NUTRIENT_META.map((m) => m.key),
+        showPerServing,
         categories
       ),
-    [filteredItems, categories]
+    [filteredItems, showPerServing, categories]
   );
 
   const subtitleType = selectedType === 'fruit'

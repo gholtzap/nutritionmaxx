@@ -1,5 +1,6 @@
 import type { NutrientFruit, NutrientKey, ItemCategory } from '../types';
 import { ALL_CATEGORIES } from './nutrition-meta';
+import { getItemDisplayValue } from './format';
 
 export interface CategoryAverage {
   category: ItemCategory;
@@ -16,6 +17,7 @@ function avg(values: (number | null)[]): number | null {
 export function computeCategoryAverages(
   fruits: NutrientFruit[],
   nutrientKeys: NutrientKey[],
+  perServing: boolean,
   categories?: ItemCategory[]
 ): CategoryAverage[] {
   const cats = categories ?? ALL_CATEGORIES;
@@ -36,7 +38,7 @@ export function computeCategoryAverages(
     const averages: Record<string, number | null> = {};
 
     for (const key of nutrientKeys) {
-      const values = catFruits.map((f) => f[key] as number | null);
+      const values = catFruits.map((f) => getItemDisplayValue(f, key, perServing));
       averages[key] = avg(values);
     }
 
