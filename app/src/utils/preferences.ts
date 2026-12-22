@@ -2,6 +2,7 @@ import type { NutrientKey, PersonalizationSettings, PlanEntry, SavedDietAudit, H
 import { DEFAULT_PREFERENCES } from './dietary.js';
 import type { DietaryPreferences } from './dietary.js';
 import type { UserProfile } from './daily-values.js';
+import { validDailyValue } from './daily-values.js';
 import { NUTRIENT_META, DEFAULT_VISIBLE_COLUMNS } from './nutrition-meta.js';
 import { DEFAULT_SCORE_NUTRIENTS } from './score-defaults.js';
 import { DEFAULT_PERSONALIZATION } from './personalized-score.js';
@@ -75,7 +76,7 @@ export function parsePreferences(value: unknown): Preferences {
       && number(p.weight_kg, 1, 1000) && number(p.height_cm, 1, 300)
       && (p.age === null || number(p.age, 1, 120))))
     || !record(prefs.customDailyValues)
-    || Object.entries(prefs.customDailyValues).some(([key, v]) => !nutrientKeys.has(key) || !number(v, 0.001, 1000000))
+    || Object.entries(prefs.customDailyValues).some(([key, v]) => !nutrientKeys.has(key) || !validDailyValue(v))
     || !number(prefs.budgetTolerance, 1, 10)
     || !nutrients(prefs.lockedNutrients) || !nutrients(prefs.scoreNutrients) || !nutrients(prefs.visibleColumns)
     || typeof prefs.showDailyValue !== 'boolean' || typeof prefs.showPerServing !== 'boolean'

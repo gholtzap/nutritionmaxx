@@ -6,6 +6,7 @@ import { loadFruits } from './utils/parse-csv';
 import type { DietaryPreference, DietaryPreferences } from './utils/dietary';
 import { DEFAULT_PREFERENCES } from './utils/dietary';
 import type { UserProfile } from './utils/daily-values';
+import { validDailyValue } from './utils/daily-values';
 import type { StorePreferenceFields } from './utils/preferences-sync';
 import { DEFAULT_PERSONALIZATION } from './utils/personalized-score';
 import { validPlanEntries } from './utils/preferences';
@@ -104,6 +105,8 @@ interface AppState {
 
   _loadPreferences: (prefs: StorePreferenceFields) => void;
 }
+
+export const MAX_COMPARISON_FOODS = 6;
 
 export const useStore = create<AppState>((set, get) => ({
   fruits: [],
@@ -317,7 +320,10 @@ export const useStore = create<AppState>((set, get) => ({
   customDailyValues: (() => {
     try {
       const stored = localStorage.getItem('customDailyValues');
-      if (stored) return JSON.parse(stored) as Partial<Record<NutrientKey, number>>;
+      if (stored) {
+        const values = JSON.parse(stored) as Partial<Record<NutrientKey, number>>;
+        return Object.fromEntries(Object.entries(values).filter(([, value]) => validDailyValue(value)));
+      }
     } catch {
       return {};
     }
@@ -476,7 +482,7 @@ export const useStore = create<AppState>((set, get) => ({
           ),
         };
       }
-      if (state.comparisonFruits.length >= 6) return state;
+      if (state.comparisonFruits.length >= MAX_COMPARISON_FOODS) return state;
       return { comparisonFruits: [...state.comparisonFruits, fruit] };
     }),
 

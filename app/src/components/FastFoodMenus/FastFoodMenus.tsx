@@ -1,6 +1,9 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { CaretDown, CaretUp, ShareNetwork, Check } from '@phosphor-icons/react';
 import { NUTRIENT_META } from '../../utils/nutrition-meta';
+import { toDailyValuePercent } from '../../utils/format';
+import { useEffectiveDailyValues } from '../../utils/use-effective-daily-values';
+import type { NutrientKey } from '../../types';
 import styles from './FastFoodMenus.module.css';
 
 interface MenuItem {
@@ -77,7 +80,7 @@ const PUBLISHED_UNITS: Record<string, string> = {
   protein_g: 'g',
 };
 
-const DV_KEYS = [
+const DV_KEYS: NutrientKey[] = [
   'calories_kcal', 'protein_g', 'fat_g', 'carbs_g', 'fiber_g',
   'sodium_mg', 'vitamin_a_mcg', 'vitamin_c_mg', 'calcium_mg',
   'iron_mg', 'potassium_mg', 'vitamin_d_mcg',
@@ -93,13 +96,6 @@ function formatNutrient(key: string, value: number | null): string {
   return `${Math.round(value)} ${unit}`;
 }
 
-function dvPct(key: string, value: number | null): number | null {
-  if (value === null || value === undefined) return null;
-  const meta = NUTRIENT_META.find((m) => m.key === key);
-  if (!meta || !meta.dailyValue) return null;
-  return (value / meta.dailyValue) * 100;
-}
-
 function dvClass(pct: number): { fill: string; text: string } {
   if (pct <= 100) return { fill: styles.dvFillOk, text: styles.dvPctOk };
   if (pct <= 150) return { fill: styles.dvFillWarn, text: styles.dvPctWarn };
@@ -107,6 +103,7 @@ function dvClass(pct: number): { fill: string; text: string } {
 }
 
 function ItemDetail({ item }: { item: MenuItem }) {
+  const dvMap = useEffectiveDailyValues();
   const extendedKeys = NUTRIENT_META.filter(
     (m) => !PUBLISHED_KEYS.includes(m.key) && item.nutrients[m.key] != null
   );
@@ -147,7 +144,7 @@ function ItemDetail({ item }: { item: MenuItem }) {
       <div className={styles.dvSection}>
         <div className={styles.sectionLabel}>% daily value</div>
         {DV_KEYS.map((key) => {
-          const pct = dvPct(key, item.nutrients[key]);
+          const pct = toDailyValuePercent(item.nutrients[key], key, dvMap);
           if (pct === null) return null;
           const cls = dvClass(pct);
           const meta = NUTRIENT_META.find((m) => m.key === key);

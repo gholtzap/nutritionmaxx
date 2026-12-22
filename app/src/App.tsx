@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { List } from '@phosphor-icons/react';
 import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/clerk-react';
-import { useStore } from './store';
+import { MAX_COMPARISON_FOODS, useStore } from './store';
 import type { ItemType, SortDirection, ViewId } from './types';
 import { ALL_CATEGORIES } from './utils/nutrition-meta';
 import { useIsMobile } from './utils/use-is-mobile';
 import { usePreferencesSync } from './hooks/use-preferences-sync';
 import { validPlanEntries } from './utils/preferences';
+import { parsePlanParam, parseSharedNames } from './utils/shared-links';
 import IconButton from './components/shared/IconButton';
 import Sidebar from './components/Sidebar/Sidebar';
 import DataTable from './components/DataTable/DataTable';
@@ -87,6 +88,8 @@ function App() {
   const selectedFruit = useStore((s) => s.selectedFruit);
   const showDailyValue = useStore((s) => s.showDailyValue);
   const toggleDailyValue = useStore((s) => s.toggleDailyValue);
+  const showPerServing = useStore((s) => s.showPerServing);
+  const togglePerServing = useStore((s) => s.togglePerServing);
   const sidebarCollapsed = useStore((s) => s.sidebarCollapsed);
   const toggleSidebar = useStore((s) => s.toggleSidebar);
   const isMobile = useIsMobile();
@@ -160,19 +163,7 @@ function App() {
 
     const planParam = params.get('plan');
     if (planParam) {
-      const entries = planParam
-        .split(',')
-        .map((seg) => {
-          const idx = seg.lastIndexOf(':');
-          if (idx === -1) return null;
-          const name = seg.slice(0, idx).trim();
-          const spw = Number(seg.slice(idx + 1));
-          if (!name || !Number.isFinite(spw) || spw < 0.5 || spw > 1000) return null;
-          const match = fruits.find((f) => f.name.toLowerCase() === name.toLowerCase());
-          if (!match) return null;
-          return { name: match.name, servingsPerWeek: spw };
-        })
-        .filter((e): e is { name: string; servingsPerWeek: number } => e != null);
+      const entries = parsePlanParam(planParam, fruits.map((f) => f.name));
       if (entries.length > 0 && validPlanEntries(entries)) {
         const savedPlan = useStore.getState().planEntries;
         if (savedPlan.length === 0 || JSON.stringify(savedPlan) === JSON.stringify(entries)
@@ -186,11 +177,11 @@ function App() {
     } else {
       const compareParam = params.get('compare');
       if (compareParam) {
-        const names = compareParam.split(',').map((n) => n.trim()).filter(Boolean);
+        const names = parseSharedNames(compareParam, fruits.map((f) => f.name));
         const matched = names
-          .map((n) => fruits.find((f) => f.name.toLowerCase() === n.toLowerCase()))
+          .map((name) => fruits.find((f) => f.name === name))
           .filter((f): f is typeof fruits[number] => f != null)
-          .slice(0, 6);
+          .slice(0, MAX_COMPARISON_FOODS);
         if (matched.length > 0) {
           setComparisonFruits(matched);
           setActiveView('comparison');
@@ -339,6 +330,15 @@ function App() {
                 className={styles.mobileDvCheckbox}
               />
               <span className={styles.mobileDvLabel}>% DV</span>
+            </label>
+            <label className={styles.mobileDvToggle}>
+              <input
+                type="checkbox"
+                checked={showPerServing}
+                onChange={togglePerServing}
+                className={styles.mobileDvCheckbox}
+              />
+              <span className={styles.mobileDvLabel}>Per serving</span>
             </label>
             <SignedOut>
               <SignInButton>
