@@ -7,6 +7,7 @@ import { ALL_CATEGORIES } from './utils/nutrition-meta';
 import { useIsMobile } from './utils/use-is-mobile';
 import { usePreferencesSync } from './hooks/use-preferences-sync';
 import { validPlanEntries } from './utils/preferences';
+import { canReplacePlan } from './utils/confirm-plan-replacement';
 import { parsePlanParam, parseSharedNames } from './utils/shared-links';
 import IconButton from './components/shared/IconButton';
 import Sidebar from './components/Sidebar/Sidebar';
@@ -165,9 +166,7 @@ function App() {
     if (planParam) {
       const entries = parsePlanParam(planParam, fruits.map((f) => f.name));
       if (entries.length > 0 && validPlanEntries(entries)) {
-        const savedPlan = useStore.getState().planEntries;
-        if (savedPlan.length === 0 || JSON.stringify(savedPlan) === JSON.stringify(entries)
-          || window.confirm('Replace the saved weekly plan with this shared plan?')) {
+        if (canReplacePlan(useStore.getState().planEntries, entries, 'Replace the saved weekly plan with this shared plan?')) {
           setPlanEntries(entries);
         }
         setActiveView('planner');

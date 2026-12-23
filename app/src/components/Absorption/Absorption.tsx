@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useStore } from '../../store';
 import { RULES, findSuggestedFoods } from '../../utils/nutrient-interactions';
 import type { InteractionRule } from '../../utils/nutrient-interactions';
 import { NUTRIENT_MAP } from '../../utils/nutrition-meta';
@@ -46,17 +47,18 @@ function InteractionCard({ rule, topFoods, onClick }: { rule: InteractionRule; t
 export default function Absorption() {
   const [selected, setSelected] = useState<InteractionRule | null>(null);
   const fruits = useDietaryFruits();
+  const showPerServing = useStore((s) => s.showPerServing);
 
   const topFoodsMap = useMemo(() => {
     const map = new Map<string, string[]>();
     for (const rule of RULES) {
       if (rule.suggestNutrient) {
-        const foods = findSuggestedFoods(rule.suggestNutrient, fruits, EMPTY_SET, 5);
+        const foods = findSuggestedFoods(rule.suggestNutrient, fruits, EMPTY_SET, showPerServing, 5);
         map.set(rule.id, foods.map((f) => f.name));
       }
     }
     return map;
-  }, [fruits]);
+  }, [fruits, showPerServing]);
 
   if (selected) {
     return <InteractionDetail rule={selected} onBack={() => setSelected(null)} />;

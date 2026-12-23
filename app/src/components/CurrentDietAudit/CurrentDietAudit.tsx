@@ -3,6 +3,7 @@ import { useMemo, useRef, useState, useEffect } from 'react';
 import { ArrowRight, Check, FloppyDisk, MagnifyingGlass, Minus, Plus, Trash, X } from '@phosphor-icons/react';
 import { useStore } from '../../store';
 import type { NutrientFruit, PlanEntry } from '../../types';
+import { canReplacePlan } from '../../utils/confirm-plan-replacement';
 import { analyzeDietAudit } from '../../utils/diet-audit';
 import { matchesFoodName } from '../../utils/food-search';
 import { useDietaryFruits } from '../../utils/use-dietary-fruits';
@@ -200,6 +201,7 @@ export default function CurrentDietAudit() {
   }
 
   function sendFixToPlanner(entriesToUse: PlanEntry[]) {
+    if (!canReplacePlan(useStore.getState().planEntries, entriesToUse, 'Replace your saved weekly plan with this review and its suggested change?')) return;
     setPlanEntries(entriesToUse);
     setActiveView('planner');
   }
@@ -284,7 +286,7 @@ export default function CurrentDietAudit() {
                 <div className={styles.fixActions}>
                   <IconButton type="button" className={styles.applyButton} onClick={() => setEntries(firstFix.entries)}>Apply to review</IconButton>
                   <IconButton type="button" className={styles.primaryButton} onClick={() => sendFixToPlanner(firstFix.entries)}>
-                    View changed plan <ArrowRight size={14} />
+                    Use as weekly plan <ArrowRight size={14} />
                   </IconButton>
                 </div>
               </div>
