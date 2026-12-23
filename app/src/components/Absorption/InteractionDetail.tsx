@@ -30,13 +30,13 @@ export default function InteractionDetail({ rule, onBack }: InteractionDetailPro
   const topSourcesByNutrient = useMemo(() => {
     const result: { key: NutrientKey; label: string; foods: ReturnType<typeof findSuggestedFoods> }[] = [];
     for (const key of rule.nutrients) {
-      const foods = findSuggestedFoods(key, fruits, EMPTY_SET, 5);
+      const foods = findSuggestedFoods(key, fruits, EMPTY_SET, showPerServing, 5);
       if (foods.length > 0) {
         result.push({ key, label: nutrientLabel(key), foods });
       }
     }
     return result;
-  }, [rule.nutrients, fruits]);
+  }, [rule.nutrients, fruits, showPerServing]);
 
   const typeStyle = isEnhancer
     ? styles.cardTypeEnhancer

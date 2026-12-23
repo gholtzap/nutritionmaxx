@@ -1,4 +1,5 @@
 import type { NutrientKey, NutrientFruit } from '../types';
+import { getItemDisplayValue } from './format';
 
 interface Source {
   title: string;
@@ -128,6 +129,7 @@ export function findSuggestedFoods(
   nutrientKey: NutrientKey,
   fruits: NutrientFruit[],
   excludeNames: Set<string>,
+  perServing: boolean,
   count = 3
 ): NutrientFruit[] {
   return fruits
@@ -136,10 +138,6 @@ export function findSuggestedFoods(
       const val = f[nutrientKey] as number | null;
       return val !== null && val > 0;
     })
-    .sort((a, b) => {
-      const aVal = (a[nutrientKey] as number) * ((a.serving_size_g ?? 100) / 100);
-      const bVal = (b[nutrientKey] as number) * ((b.serving_size_g ?? 100) / 100);
-      return bVal - aVal;
-    })
+    .sort((a, b) => (getItemDisplayValue(b, nutrientKey, perServing) ?? 0) - (getItemDisplayValue(a, nutrientKey, perServing) ?? 0))
     .slice(0, count);
 }
