@@ -299,7 +299,7 @@ export default function FixMyDiet() {
         <Info size={13} weight="fill" className={styles.infoIcon} />
         <span className={styles.infoLabel}>How do we store your data?</span>
         <span className={styles.infoTooltip}>
-          We do not track your data. Once you submit an answer, your settings are updated in your user profile accordingly. You can update them at any time.
+          Your answers are only used for these suggestions. We don't save them or change your settings. To personalize your daily values, go to Settings.
         </span>
       </button>
     </div>
