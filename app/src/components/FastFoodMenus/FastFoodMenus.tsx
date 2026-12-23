@@ -3,6 +3,7 @@ import { CaretDown, CaretUp, ShareNetwork, Check } from '@phosphor-icons/react';
 import { NUTRIENT_META } from '../../utils/nutrition-meta';
 import { toDailyValuePercent } from '../../utils/format';
 import { useEffectiveDailyValues } from '../../utils/use-effective-daily-values';
+import { parseSharedNames } from '../../utils/shared-links';
 import type { NutrientKey } from '../../types';
 import styles from './FastFoodMenus.module.css';
 
@@ -366,6 +367,7 @@ function BuilderView({ restaurant, initialItems }: { restaurant: BuilderRestaura
 }
 
 export default function FastFoodMenus() {
+  const [sharedLink] = useState(() => new URLSearchParams(window.location.search).get('ff'));
   const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
   const [activeRestaurant, setActiveRestaurant] = useState(0);
   const [activeCategory, setActiveCategory] = useState('All');
@@ -390,30 +392,27 @@ export default function FastFoodMenus() {
   }, []);
 
   useEffect(() => {
-    if (restaurants.length === 0) return;
-    const params = new URLSearchParams(window.location.search);
-    const ffParam = params.get('ff');
-    if (!ffParam) return;
+    if (restaurants.length === 0 || !sharedLink) return;
 
-    const colonIdx = ffParam.indexOf(':');
+    const colonIdx = sharedLink.indexOf(':');
     if (colonIdx === -1) return;
 
-    const rName = ffParam.slice(0, colonIdx).trim();
-    const itemNames = ffParam.slice(colonIdx + 1).split(',').map((n) => n.trim()).filter(Boolean);
+    const rName = sharedLink.slice(0, colonIdx).trim();
     const rIdx = restaurants.findIndex((r) => r.name.toLowerCase() === rName.toLowerCase());
     if (rIdx === -1) return;
 
     const r = restaurants[rIdx];
+    const knownNames = (isBuilder(r) ? r.ingredients : r.items).map((food) => food.name);
+    const itemNames = parseSharedNames(sharedLink.slice(colonIdx + 1), knownNames);
     queueMicrotask(() => {
       setActiveRestaurant(rIdx);
       if (isBuilder(r)) {
         setInitialBuilderItems(itemNames);
       } else if (itemNames.length > 0) {
-        const match = r.items.find((it) => it.name.toLowerCase() === itemNames[0].toLowerCase());
-        if (match) setExpandedItem(`${r.name}:${match.name}`);
+        setExpandedItem(`${r.name}:${itemNames[0]}`);
       }
     });
-  }, [restaurants]);
+  }, [restaurants, sharedLink]);
 
   const handleShareItem = (rName: string, itemName: string) => {
     const url = new URL(window.location.href);
