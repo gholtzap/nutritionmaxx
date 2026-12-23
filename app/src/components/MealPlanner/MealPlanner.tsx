@@ -35,6 +35,7 @@ const BUDGET_LABELS: Record<number, string> = {
 
 export default function MealPlanner() {
   const fruits = useDietaryFruits();
+  const allFruits = useStore((s) => s.fruits);
   const planEntries = useStore((s) => s.planEntries);
   const lockedPlanEntries = useStore((s) => s.lockedPlanEntries);
   const clearPlan = useStore((s) => s.clearPlan);
@@ -58,13 +59,15 @@ export default function MealPlanner() {
   const [shareModal, setShareModal] = useState<{ blob: Blob; url: string; exportText: string } | null>(null);
 
   const fruitMap = useMemo(
-    () => new Map(fruits.map((f) => [f.name, f])),
-    [fruits]
+    () => new Map(allFruits.map((f) => [f.name, f])),
+    [allFruits]
   );
 
+  const allowedNames = useMemo(() => new Set(fruits.map((f) => f.name)), [fruits]);
+
   const nutrientRows = useMemo(
-    () => computePlanDailyTotals(planEntries, fruits, dvMap),
-    [planEntries, fruits, dvMap]
+    () => computePlanDailyTotals(planEntries, allFruits, dvMap),
+    [planEntries, allFruits, dvMap]
   );
   const trackedRows = nutrientRows.filter((row) => !row.insufficientData && row.dailyValue > 0);
   const metCount = trackedRows.filter((row) => row.total >= row.dailyValue).length;
@@ -158,9 +161,9 @@ export default function MealPlanner() {
   const handleAddOne = useCallback(() => {
     const allowed = autoFillLimit.checkLimit();
     if (!allowed) return;
-    const entry = generateAddOne(fruits, planEntries, dvMap, budgetTolerance, lockedNutrients, histamineSensitivity);
+    const entry = generateAddOne(fruits, planEntries, dvMap, budgetTolerance, lockedNutrients, histamineSensitivity, allFruits);
     if (entry) setPlanEntries([...planEntries, entry]);
-  }, [fruits, planEntries, setPlanEntries, dvMap, autoFillLimit, budgetTolerance, lockedNutrients, histamineSensitivity]);
+  }, [fruits, allFruits, planEntries, setPlanEntries, dvMap, autoFillLimit, budgetTolerance, lockedNutrients, histamineSensitivity]);
 
   const handleReplaceEntry = useCallback((fromName: string, toName: string) => {
     if (fromName === toName) return;
@@ -179,9 +182,9 @@ export default function MealPlanner() {
     const allowed = autoFillLimit.checkLimit();
     if (!allowed) return;
     const locked = planEntries.filter((e) => lockedPlanEntries.has(e.name));
-    const plan = generateAutoFillPlan(fruits, locked, 10, dvMap, budgetTolerance, lockedNutrients, histamineSensitivity);
+    const plan = generateAutoFillPlan(fruits, locked, 10, dvMap, budgetTolerance, lockedNutrients, histamineSensitivity, allFruits);
     setPlanEntries(plan);
-  }, [fruits, planEntries, lockedPlanEntries, setPlanEntries, dvMap, autoFillLimit, budgetTolerance, lockedNutrients, histamineSensitivity]);
+  }, [fruits, allFruits, planEntries, lockedPlanEntries, setPlanEntries, dvMap, autoFillLimit, budgetTolerance, lockedNutrients, histamineSensitivity]);
 
   return (
     <div className={styles.container}>
@@ -265,6 +268,7 @@ export default function MealPlanner() {
               key={entry.name}
               entry={entry}
               fruit={fruitMap.get(entry.name)}
+              excluded={fruitMap.has(entry.name) && !allowedNames.has(entry.name)}
               locked={lockedPlanEntries.has(entry.name)}
               replacements={replacementsByFood.get(entry.name) ?? []}
               onReplace={handleReplaceEntry}

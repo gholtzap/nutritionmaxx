@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { MagnifyingGlass, X } from '@phosphor-icons/react';
+import { matchesFoodName } from '../../utils/food-search';
 import { useStore } from '../../store';
 import { useDietaryFruits } from '../../utils/use-dietary-fruits';
 import type { NutrientFruit } from '../../types';
@@ -22,10 +23,10 @@ export default function FruitSelector() {
 
   const comparisonNames = new Set(comparisonFruits.map((f) => f.name));
 
-  const suggestions = query.length > 0
+  const suggestions = query.trim().length > 0
     ? fruits
         .filter((f) => !comparisonNames.has(f.name))
-        .filter((f) => f.name.toLowerCase().includes(query.toLowerCase()))
+        .filter((f) => matchesFoodName(f.name, query))
         .slice(0, 8)
     : [];
 

@@ -179,15 +179,16 @@ function makeAdditionFixes(
   gapKeys: Set<NutrientKey>,
   dvMap: EffectiveDailyValues,
   budgetTolerance: number,
-  histamineSensitivity: HistamineSensitivity
+  histamineSensitivity: HistamineSensitivity,
+  catalog: NutrientFruit[] = foods
 ): AuditFix[] {
   const fixes: AuditFix[] = [];
   let draft = [...entries];
   for (let i = 0; i < 5; i++) {
-    const addition = generateAddOne(foods, draft, dvMap, budgetTolerance, gapKeys, histamineSensitivity);
+    const addition = generateAddOne(foods, draft, dvMap, budgetTolerance, gapKeys, histamineSensitivity, catalog);
     if (!addition) break;
     const next = [...entries, addition];
-    const afterRows = computePlanDailyTotals(next, foods, dvMap);
+    const afterRows = computePlanDailyTotals(next, catalog, dvMap);
     const score = improvementScore(beforeRows, afterRows, gapKeys);
     const improves = improvedNutrients(beforeRows, afterRows, gapKeys);
     if (score <= 0 || improves.length === 0) break;
@@ -212,10 +213,11 @@ function makeSwapFixes(
   gapKeys: Set<NutrientKey>,
   dvMap: EffectiveDailyValues,
   budgetTolerance: number,
-  histamineSensitivity: HistamineSensitivity
+  histamineSensitivity: HistamineSensitivity,
+  catalog: NutrientFruit[] = foods
 ): AuditFix[] {
   const fixes: AuditFix[] = [];
-  const foodsByName = foodByName(foods);
+  const foodsByName = foodByName(catalog);
   const usedNames = new Set(entries.map((entry) => entry.name));
 
   for (const entry of entries) {
@@ -236,7 +238,7 @@ function makeSwapFixes(
       const next = entries.map((item) =>
         item.name === entry.name ? { ...item, name: candidate.name } : item
       );
-      const afterRows = computePlanDailyTotals(next, foods, dvMap);
+      const afterRows = computePlanDailyTotals(next, catalog, dvMap);
       const score = improvementScore(beforeRows, afterRows, gapKeys);
       const improves = improvedNutrients(beforeRows, afterRows, gapKeys);
       if (score <= 0 || improves.length === 0) continue;
@@ -268,16 +270,17 @@ export function analyzeDietAudit(
   foods: NutrientFruit[],
   dvMap: EffectiveDailyValues,
   budgetTolerance: number,
-  histamineSensitivity: HistamineSensitivity
+  histamineSensitivity: HistamineSensitivity,
+  catalog: NutrientFruit[] = foods
 ): DietAuditAnalysis {
-  const rows = computePlanDailyTotals(entries, foods, dvMap);
+  const rows = computePlanDailyTotals(entries, catalog, dvMap);
   const gaps = makeGaps(rows);
   const excesses = makeExcesses(rows);
   const missingData = makeMissingData(rows, entries.length);
   const confidence = confidenceFor(rows, entries.length);
   const gapKeys = new Set(gaps.map((gap) => gap.key));
-  const additionFixes = makeAdditionFixes(entries, foods, rows, gapKeys, dvMap, budgetTolerance, histamineSensitivity);
-  const swapFixes = makeSwapFixes(entries, foods, rows, gapKeys, dvMap, budgetTolerance, histamineSensitivity);
+  const additionFixes = makeAdditionFixes(entries, foods, rows, gapKeys, dvMap, budgetTolerance, histamineSensitivity, catalog);
+  const swapFixes = makeSwapFixes(entries, foods, rows, gapKeys, dvMap, budgetTolerance, histamineSensitivity, catalog);
   const fixes = [...additionFixes, ...swapFixes]
     .sort((a, b) => b.score - a.score)
     .slice(0, 5);

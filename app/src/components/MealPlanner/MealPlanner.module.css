@@ -294,10 +294,18 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
+  flex-wrap: wrap;
 }
 
 .entryName {
   font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.entryExcluded {
+  font-size: 12px;
   font-weight: 500;
   color: var(--text-primary);
   white-space: nowrap;
@@ -922,6 +930,10 @@
   }
 
   .entryName {
+    color: #111;
+  }
+
+  .entryExcluded {
     color: #111;
   }
 

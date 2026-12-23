@@ -12,12 +12,13 @@ import styles from './MealPlanner.module.css';
 interface PlanEntryRowProps {
   entry: PlanEntry;
   fruit: NutrientFruit | undefined;
+  excluded: boolean;
   locked: boolean;
   replacements: FoodReplacement[];
   onReplace: (fromName: string, toName: string) => void;
 }
 
-export default function PlanEntryRow({ entry, fruit, locked, replacements, onReplace }: PlanEntryRowProps) {
+export default function PlanEntryRow({ entry, fruit, excluded, locked, replacements, onReplace }: PlanEntryRowProps) {
   const setPlanEntryServings = useStore((s) => s.setPlanEntryServings);
   const removePlanEntry = useStore((s) => s.removePlanEntry);
   const togglePlanEntryLock = useStore((s) => s.togglePlanEntryLock);
@@ -54,6 +55,7 @@ export default function PlanEntryRow({ entry, fruit, locked, replacements, onRep
         <div className={styles.entryInfo}>
           <span className={styles.entryName}>{entry.name}</span>
           {fruit && <Badge category={fruit.category} />}
+          {excluded && <span className={styles.entryExcluded}>Not in your diet</span>}
           {histamineWarning && (
             <span className={histamineWarning.severity === 'high' ? styles.histamineHigh : styles.histamineModerate}>
               {histamineWarning.severity === 'high' ? 'High' : 'Mod'}

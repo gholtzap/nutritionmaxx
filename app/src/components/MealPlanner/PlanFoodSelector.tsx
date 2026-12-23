@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { MagnifyingGlass } from '@phosphor-icons/react';
 import { useStore } from '../../store';
+import { matchesFoodName } from '../../utils/food-search';
 import { useDietaryFruits } from '../../utils/use-dietary-fruits';
 import type { NutrientFruit } from '../../types';
 import styles from './MealPlanner.module.css';
@@ -18,11 +19,11 @@ export default function PlanFoodSelector() {
   const planNames = new Set(planEntries.map((e) => e.name));
 
   const suggestions =
-    query.length > 0
+    query.trim().length > 0
       ? fruits
           .filter((f) => !planNames.has(f.name))
           .filter((f) => f.cost_index === null || (f.cost_index as number) <= budgetTolerance)
-          .filter((f) => f.name.toLowerCase().includes(query.toLowerCase()))
+          .filter((f) => matchesFoodName(f.name, query))
           .slice(0, 8)
       : [];
 

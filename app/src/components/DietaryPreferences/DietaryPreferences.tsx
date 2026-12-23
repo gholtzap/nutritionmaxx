@@ -1,5 +1,6 @@
 import { useMemo, useState, useRef, useEffect } from 'react';
 import { MagnifyingGlass, X } from '@phosphor-icons/react';
+import { matchesFoodName } from '../../utils/food-search';
 import { useStore } from '../../store';
 import { DIETARY_OPTIONS, countExcluded, countExcludedByRule } from '../../utils/dietary';
 import type { DietaryPreference } from '../../utils/dietary';
@@ -43,10 +44,10 @@ export default function DietaryPreferences() {
   const allergies = DIETARY_OPTIONS.filter((o) => o.group === 'allergy');
 
   const suggestions =
-    query.length > 0
+    query.trim().length > 0
       ? fruits
           .filter((f) => !blockedFoods.has(f.name))
-          .filter((f) => f.name.toLowerCase().includes(query.toLowerCase()))
+          .filter((f) => matchesFoodName(f.name, query))
           .slice(0, 8)
       : [];
 

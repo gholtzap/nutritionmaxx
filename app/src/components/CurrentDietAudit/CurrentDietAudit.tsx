@@ -4,6 +4,7 @@ import { ArrowRight, Check, FloppyDisk, MagnifyingGlass, Minus, Plus, Trash, X }
 import { useStore } from '../../store';
 import type { NutrientFruit, PlanEntry } from '../../types';
 import { analyzeDietAudit } from '../../utils/diet-audit';
+import { matchesFoodName } from '../../utils/food-search';
 import { useDietaryFruits } from '../../utils/use-dietary-fruits';
 import { useEffectiveDailyValues } from '../../utils/use-effective-daily-values';
 import { servingsLabel } from '../../utils/servings';
@@ -101,11 +102,11 @@ function FoodSelector() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const entryNames = new Set(entries.map((entry) => entry.name));
-  const suggestions = query.length > 0
+  const suggestions = query.trim().length > 0
     ? foods
         .filter((food) => !entryNames.has(food.name))
         .filter((food) => food.cost_index === null || food.cost_index <= budgetTolerance)
-        .filter((food) => food.name.toLowerCase().includes(query.toLowerCase()))
+        .filter((food) => matchesFoodName(food.name, query))
         .slice(0, 10)
     : [];
 
@@ -177,8 +178,8 @@ export default function CurrentDietAudit() {
   const [saved, setSaved] = useState(false);
   const fruitMap = useMemo(() => new Map(allFoods.map((food) => [food.name, food])), [allFoods]);
   const analysis = useMemo(
-    () => analyzeDietAudit(entries, foods, dvMap, budgetTolerance, histamineSensitivity),
-    [entries, foods, dvMap, budgetTolerance, histamineSensitivity]
+    () => analyzeDietAudit(entries, foods, dvMap, budgetTolerance, histamineSensitivity, allFoods),
+    [entries, foods, allFoods, dvMap, budgetTolerance, histamineSensitivity]
   );
   const completeCount = analysis.rows.filter((row) => !row.insufficientData && row.dailyValue > 0 && row.total >= row.dailyValue).length;
   const trackedCount = analysis.rows.filter((row) => !row.insufficientData && row.dailyValue > 0).length;
