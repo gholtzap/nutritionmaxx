@@ -560,13 +560,14 @@ export function generateAddOne(
   dvMap?: EffectiveDailyValues,
   budgetTolerance = 10,
   lockedNutrients?: Set<NutrientKey>,
-  histamineSensitivity: HistamineSensitivity = 'off'
+  histamineSensitivity: HistamineSensitivity = 'off',
+  catalog = fruits
 ): PlanEntry | null {
   const pool = fruits.filter(
     (f) => f.type !== 'spice' && (f.cost_index === null || (f.cost_index as number) <= budgetTolerance)
   );
-  const fruitMap = new Map(fruits.map((f) => [f.name, f]));
-  const insufficient = getInsufficientNutrients(fruits);
+  const fruitMap = new Map(catalog.map((f) => [f.name, f]));
+  const insufficient = getInsufficientNutrients(catalog);
 
   const totals = new Map<NutrientKey, number>();
   for (const meta of PLAN_NUTRIENTS) {
@@ -618,13 +619,14 @@ export function generateAutoFillPlan(
   dvMap?: EffectiveDailyValues,
   budgetTolerance = 10,
   lockedNutrients?: Set<NutrientKey>,
-  histamineSensitivity: HistamineSensitivity = 'off'
+  histamineSensitivity: HistamineSensitivity = 'off',
+  catalog = fruits
 ): PlanEntry[] {
   const pool = fruits.filter(
     (f) => f.type !== 'spice' && (f.cost_index === null || (f.cost_index as number) <= budgetTolerance)
   );
-  const fruitMap = new Map(fruits.map((f) => [f.name, f]));
-  const insufficient = getInsufficientNutrients(fruits);
+  const fruitMap = new Map(catalog.map((f) => [f.name, f]));
+  const insufficient = getInsufficientNutrients(catalog);
 
   const totals = new Map<NutrientKey, number>();
   for (const meta of PLAN_NUTRIENTS) {

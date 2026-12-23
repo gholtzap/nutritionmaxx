@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { MAX_COMPARISON_FOODS, useStore } from '../../store';
+import { matchesFoodName } from '../../utils/food-search';
 import { useDietaryFruits } from '../../utils/use-dietary-fruits';
 import type { NutrientFruit, NutrientKey } from '../../types';
 import { NUTRIENT_META } from '../../utils/nutrition-meta';
@@ -50,8 +51,7 @@ export default function DataTable() {
     }
 
     if (searchQuery) {
-      const q = searchQuery.toLowerCase();
-      result = result.filter((f) => f.name.toLowerCase().includes(q));
+      result = result.filter((f) => matchesFoodName(f.name, searchQuery));
     }
 
     if (selectedCategories.size > 0) {
