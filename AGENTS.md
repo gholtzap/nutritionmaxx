@@ -44,3 +44,7 @@ When working with external APIs (USDA, scrapers, etc.), always validate the firs
 - Do not add a CI job, step, check, secret, or dependency that only one host can run. When you change CI, prove it runs on both hosts, or report which host you could not test.
 - Switch a repository's CI host with `~/mini-ci/ci-host github --repo <owner>/<repo>` or `~/mini-ci/ci-host mini --repo <owner>/<repo>`.
 - If a GitHub billing problem or spending limit stops CI, switch this repository's CI to the Mac mini. If GitHub Actions cannot run at all, push to the git server hosted on the Mac mini and run the full CI there. Never skip or bypass CI because of a billing problem.
+
+## Where data is stored
+
+- Signed-in users' preferences are in MongoDB, through `MONGODB_URI`: database `nutritionmaxx`, collection `user_preferences`, one document per `clerkUserId`. The code is in `app/api/preferences.ts`.
